@@ -110,6 +110,7 @@
   border-bottom: 2px solid var(--border-color);
   margin-bottom: 18px;
   overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .admin-tab {
