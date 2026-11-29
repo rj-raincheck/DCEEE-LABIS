@@ -1,8 +1,6 @@
 # DCEEE LABIS<br>Laboratory Inventory System
 
-Full-stack web application (**React + TypeScript `.tsx`**, **Python Flask**, **Firebase Firestore**) for **Cavite State University (CvSU) — College of Engineering and Information Technology (CEIT), Department of Computer, Electronics, and Electrical Engineering (DCEEE)**.
-
-Developed for **CPEN60: Data Structures and Algorithm Analysis** (BSCPE 2-2, Group 4).
+Full-stack web application (**React + TypeScript `.tsx`**, **Python Flask**) for **Cavite State University (CvSU) — College of Engineering and Information Technology (CEIT), Department of Computer, Electronics, and Electrical Engineering (DCEEE)**.
 
 ---
 
@@ -17,8 +15,8 @@ Developed for **CPEN60: Data Structures and Algorithm Analysis** (BSCPE 2-2, Gro
 ## Features
 
 ### Student / General User Interface (Single Page — No Login Required)
-- Opens directly into the 2-column workspace showing the **88-item Laboratory Equipment Catalog** (`BS EE`, `BSCPE`, `BS ECE`) alongside the **Digital Borrowing Request Form**.
-- **O(1) Hash Table Search & Quick Add:** Typing an exact item code (e.g., `EE-01`, `CPE-15`) highlights an `O(1)` exact match; students can also quick-add directly by code.
+- Opens directly into the 2-column workspace showing the **Laboratory Equipment Catalog** alongside the **Digital Borrowing Request Form**.
+- **Hash Table Search & Quick Add:** Typing an exact item code highlights an exact match; students can also quick-add directly by code.
 - **Live Queue & Student ID Tracker:** Modals to inspect the live FIFO borrowing queue and track pending requests, active checkouts, and transaction history by Student ID.
 
 ### Administrator Portal (Password-Protected)
@@ -26,12 +24,11 @@ Developed for **CPEN60: Data Structures and Algorithm Analysis** (BSCPE 2-2, Gro
 - **Dashboard KPIs & Live ADT Inspector:** Real-time visibility into Hash Table count, Queue front pointer, Active Checkouts array, and permanent Audit Logs.
 - **Strict FIFO Queue Processing:** Approve (dequeue to Active Checkouts) or Deny (dequeue and release reserved stock) exclusively from Position #1.
 - **Return & Damage Inspection:** Process returns and log damaged units per item, automatically restoring available stock and status.
-- **Full Catalog CRUD & CSV Export:** Add equipment with auto-incrementing codes (`EE-XX`, `CPE-XX`, `ECE-XX`), edit stock/specs/damaged units, delete unused records, and export audit logs to CSV.
+- **Full Catalog CRUD & CSV Export:** Add equipment with auto-incrementing codes, edit stock/specs/damaged units, delete unused records, and export audit logs to CSV.
 
 ---
 
 ## Repository Structure
-
 ```text
 dceee-lab-inventory-system/
 ├── run.py                                  # Flask backend launcher
@@ -88,7 +85,7 @@ dceee-lab-inventory-system/
 
 ## Setup & Installation
 
-### 1. Backend Setup (Python + Firebase)
+### 1. Backend Setup
 ```bash
 python -m venv .venv
 # Windows:
@@ -100,13 +97,6 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 Default admin password: **`dceee2026`** (editable via `ADMIN_PASSWORD` in `.env`).
-
-**Connect Firebase Firestore:**
-1. Open the [Firebase Console](https://console.firebase.google.com/) → **Build → Firestore Database → Create database**.
-2. Go to **Project Settings → Service accounts → Generate new private key**.
-3. Rename the downloaded file to `serviceAccountKey.json` and place it in the project root (ignored by `.gitignore`).
-
-*(Without `serviceAccountKey.json`, the backend automatically runs in Local JSON Fallback mode so you can test right away.)*
 
 ### 2. Frontend Setup (React + TypeScript `.tsx`)
 ```bash
