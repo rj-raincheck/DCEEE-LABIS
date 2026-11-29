@@ -1,4 +1,4 @@
-# DCEEE Laboratory Inventory Tracking and Borrowing System
+# DCEEE LABIS<br>Laboratory Inventory System
 
 Full-stack web application (**React + TypeScript `.tsx`**, **Python Flask**, **Firebase Firestore**) for **Cavite State University (CvSU) — College of Engineering and Information Technology (CEIT), Department of Computer, Electronics, and Electrical Engineering (DCEEE)**.
 
