@@ -16,7 +16,19 @@ from backend.core.inventory_seed import PROGRAMS
 from backend.core.lab_system import LabSystemManager
 from backend.services.firebase_service import FirebaseService
 
+class IDCheck:
+    def __init__(self,min=9, max=11):
+        self.min=min
+        self.max=max
 
+    def is_valid(self,value):
+        student_id = str(value or "").strip()
+        return(student_id.isascii() and student_id.isdigit() and self.min <= len(student_id) <self.max
+
+    def error_message(self):
+        return f"Inavlid Student ID. Must be between 8 to 11 digits"
+
+student_id_validator = IDCheck()
 def create_app(persistence=None):
     dist_dir = Path(__file__).resolve().parent.parent / "frontend" / "dist"
     app = Flask(__name__, static_folder=str(dist_dir), static_url_path="")
@@ -100,6 +112,8 @@ def create_app(persistence=None):
     @app.route("/api/requests", methods=["POST"])
     def submit_request():
         payload = request.get_json(silent=True) or {}
+        if not student_id_validator.is_valid(payload.get("borrower_id")):
+            return jsonify({"ok": False, "error": student_id_validator.error_message()}), 400
         ok, msg, req_dict = manager.submit_borrow_request(
             borrower_id=payload.get("borrower_id", ""),
             borrower_name=payload.get("borrower_name", ""),
@@ -122,6 +136,8 @@ def create_app(persistence=None):
 
     @app.route("/api/student/track/<student_id>", methods=["GET"])
     def track_student(student_id):
+        if not student_id_validator.is_valid(student_id):
+            return jsonify({"ok": False, "error": student_id_validator.error_message()}), 400
         ok, msg, data = manager.search_by_student_id(student_id)
         if not ok:
             return jsonify({"ok": False, "error": msg}), 400
@@ -179,6 +195,8 @@ def create_app(persistence=None):
     @require_admin
     def admin_process_return():
         payload = request.get_json(silent=True) or {}
+        if not student_id_validator.is_valid(payload.get("borrower_id")):
+            return jsonify({"ok": False, "error": student_id_validator.error_message()}), 400
         ok, msg, result = manager.return_items(
             borrower_id=payload.get("borrower_id", ""),
             request_id=payload.get("request_id"),
