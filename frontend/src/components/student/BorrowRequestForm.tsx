@@ -1,0 +1,281 @@
+import React, { useState } from "react";
+import { api } from "../../services/api";
+import type { CartItem, EquipmentItem, ToastType } from "../../types";
+
+interface BorrowRequestFormProps {
+  cart: CartItem[];
+  onQuickAddItem: (item: EquipmentItem, qty: number) => void;
+  onUpdateQty: (itemCode: string, delta: number) => void;
+  onRemoveItem: (itemCode: string) => void;
+  onClearCart: () => void;
+  onSubmitted: () => Promise<void>;
+  onToast: (message: string, type?: ToastType) => void;
+}
+
+function getTodayDateString(): string {
+  return new Date().toISOString().split("T")[0];
+}
+
+function getCurrentTimeString(): string {
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, "0");
+  const mm = String(now.getMinutes()).padStart(2, "0");
+  return `${hh}:${mm}`;
+}
+
+export const BorrowRequestForm: React.FC<BorrowRequestFormProps> = ({
+  cart,
+  onQuickAddItem,
+  onUpdateQty,
+  onRemoveItem,
+  onClearCart,
+  onSubmitted,
+  onToast,
+}) => {
+  const [borrowerId, setBorrowerId] = useState("");
+  const [borrowerName, setBorrowerName] = useState("");
+  const [borrowDate, setBorrowDate] = useState(getTodayDateString);
+  const [borrowTime, setBorrowTime] = useState(getCurrentTimeString);
+
+  const [quickCode, setQuickCode] = useState("");
+  const [quickQty, setQuickQty] = useState("1");
+
+  const [formError, setFormError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  const totalUnits = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  const handleQuickAdd = async () => {
+    const code = quickCode.trim().toUpperCase();
+    const qty = parseInt(quickQty, 10) || 1;
+    if (!code) {
+      onToast("Enter an Item Code (e.g., EE-01) first.", "error");
+      return;
+    }
+
+    try {
+      const res = await api.lookupItem(code);
+      onQuickAddItem(res.item, qty);
+      setQuickCode("");
+      setQuickQty("1");
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Item lookup failed.";
+      onToast(message, "error");
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setFormError("");
+
+    const trimmedId = borrowerId.trim();
+    const trimmedName = borrowerName.trim();
+
+    if (!trimmedId || !trimmedName) {
+      setFormError("Please provide both your Student Number and Full Name.");
+      return;
+    }
+    if (cart.length === 0) {
+      setFormError("Your request cart is empty. Add at least one available equipment item.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const res = await api.submitBorrowRequest({
+        borrower_id: trimmedId,
+        borrower_name: trimmedName,
+        intended_borrow_date: borrowDate,
+        intended_borrow_time: borrowTime,
+        items: cart.map((c) => ({ item_id: c.item_id, quantity: c.quantity })),
+      });
+
+      onClearCart();
+      setBorrowerId("");
+      setBorrowerName("");
+      setBorrowDate(getTodayDateString());
+      setBorrowTime(getCurrentTimeString());
+      await onSubmitted();
+      onToast(res.message, "success");
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : "Failed to submit borrow request.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <aside className="borrow-sidebar">
+      <div className="card borrow-card">
+        <div className="card-header borrow-card-header">
+          <div>
+            <h3>Digital Borrowing Request</h3>
+            <p className="muted-text">
+              Fill out your credentials and select equipment to enqueue.
+            </p>
+          </div>
+          <span className="badge badge-green">
+            {cart.length} item{cart.length === 1 ? "" : "s"} ({totalUnits} units)
+          </span>
+        </div>
+
+        <form className="card-body" onSubmit={handleSubmit} noValidate>
+          <div className="form-row">
+            <div className="form-group">
+              <label htmlFor="borrower-id">
+                Student Number <span className="req">*</span>
+              </label>
+              <input
+                type="text"
+                id="borrower-id"
+                value={borrowerId}
+                onChange={(e) => setBorrowerId(e.target.value)}
+                placeholder="e.g., 251015011"
+                required
+              />
+            </div>
+            <div className="form-group">
+              <label htmlFor="borrower-name">
+                Full Name <span className="req">*</span>
+              </label>
+              <input
+                type="text"
+                id="borrower-name"
+                value={borrowerName}
+                onChange={(e) => setBorrowerName(e.target.value)}
+                placeholder="e.g., Juan Dela Cruz"
+                required
+              />
+            </div>
+          </div>
+
+          <div className="form-row">
+            <div className="form-group">
+              <label htmlFor="borrow-date">
+                Intended Date <span className="req">*</span>
+              </label>
+              <input
+                type="date"
+                id="borrow-date"
+                value={borrowDate}
+                onChange={(e) => setBorrowDate(e.target.value)}
+                required
+              />
+            </div>
+            <div className="form-group">
+              <label htmlFor="borrow-time">
+                Intended Time <span className="req">*</span>
+              </label>
+              <input
+                type="time"
+                id="borrow-time"
+                value={borrowTime}
+                onChange={(e) => setBorrowTime(e.target.value)}
+                required
+              />
+            </div>
+          </div>
+
+          {/* Quick Code Add (Hash Table O(1) Direct Lookup) */}
+          <div className="quick-add-box">
+            <label htmlFor="quick-code-input">Quick Add by Item Code (O(1) Lookup)</label>
+            <div className="quick-add-row">
+              <input
+                type="text"
+                id="quick-code-input"
+                className="mono-input"
+                value={quickCode}
+                onChange={(e) => setQuickCode(e.target.value)}
+                placeholder="e.g., EE-02"
+              />
+              <input
+                type="number"
+                id="quick-qty-input"
+                min={1}
+                value={quickQty}
+                onChange={(e) => setQuickQty(e.target.value)}
+                aria-label="Quantity"
+                className="qty-input"
+              />
+              <button type="button" className="btn btn-secondary" onClick={handleQuickAdd}>
+                Add
+              </button>
+            </div>
+          </div>
+
+          {/* Selected Equipment Cart */}
+          <div className="cart-section">
+            <div className="cart-header">
+              <h4>Selected Equipment Cart</h4>
+              {cart.length > 0 && (
+                <button type="button" className="link-btn" onClick={onClearCart}>
+                  Clear Cart
+                </button>
+              )}
+            </div>
+
+            <div className="cart-list">
+              {cart.length === 0 ? (
+                <div className="cart-empty">
+                  No equipment selected yet. Click <strong>+ Add</strong> on any available item from
+                  the catalog.
+                </div>
+              ) : (
+                cart.map((entry) => (
+                  <div key={entry.item_id} className="cart-item">
+                    <div className="cart-item-info">
+                      <strong>{entry.name}</strong>
+                      <span className="mono">{entry.item_id}</span>
+                    </div>
+                    <div className="qty-stepper">
+                      <button
+                        type="button"
+                        aria-label="Decrease quantity"
+                        onClick={() => onUpdateQty(entry.item_id, -1)}
+                      >
+                        &minus;
+                      </button>
+                      <span>{entry.quantity}</span>
+                      <button
+                        type="button"
+                        aria-label="Increase quantity"
+                        onClick={() => onUpdateQty(entry.item_id, 1)}
+                      >
+                        +
+                      </button>
+                    </div>
+                    <button
+                      type="button"
+                      className="link-btn"
+                      onClick={() => onRemoveItem(entry.item_id)}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+
+          {formError && (
+            <div className="inline-alert inline-alert--error" role="alert">
+              {formError}
+            </div>
+          )}
+
+          <button
+            type="submit"
+            disabled={submitting}
+            className="btn btn-primary btn-block btn-lg"
+          >
+            {submitting ? "Submitting Request..." : "Confirm & Join Borrowing Queue"}
+          </button>
+          <p className="form-footnote">
+            Stock is reserved immediately upon enqueueing and awaits DCEEE faculty approval in FIFO
+            order.
+          </p>
+        </form>
+      </div>
+    </aside>
+  );
+};
