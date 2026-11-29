@@ -971,9 +971,60 @@
   },
   "request_queue": {},
   "active_checkouts": {},
-  "borrow_logs": {},
+  "borrow_logs": {
+    "LOG-00001": {
+      "log_id": "LOG-00001",
+      "seq": 1,
+      "action": "APPROVED",
+      "request_id": "REQ-20261129171256372",
+      "borrower_id": "25101",
+      "borrower_name": "Rj",
+      "date_borrowed": "26-11-29",
+      "date_logged": "2026-11-29 17:13:09",
+      "date_returned": null,
+      "items": [
+        {
+          "item_id": "EE-18",
+          "item_name": "Available freeware for circuit analysis (capable of doing DC analysis, transient analysis, AC analysis)",
+          "quantity": 1
+        },
+        {
+          "item_id": "EE-20",
+          "item_name": "Circuit training kit/module",
+          "quantity": 1
+        }
+      ],
+      "damaged_items": {},
+      "notes": "Approved from front of FIFO queue."
+    },
+    "LOG-00002": {
+      "log_id": "LOG-00002",
+      "seq": 2,
+      "action": "RETURNED",
+      "request_id": "REQ-20261129171256372",
+      "borrower_id": "25101",
+      "borrower_name": "Rj",
+      "date_borrowed": "26-11-29",
+      "date_logged": "2026-11-29 17:14:51",
+      "date_returned": "2026-11-29",
+      "items": [
+        {
+          "item_id": "EE-18",
+          "item_name": "Available freeware for circuit analysis (capable of doing DC analysis, transient analysis, AC analysis)",
+          "quantity": 1
+        },
+        {
+          "item_id": "EE-20",
+          "item_name": "Circuit training kit/module",
+          "quantity": 1
+        }
+      ],
+      "damaged_items": {},
+      "notes": "All items returned in good condition."
+    }
+  },
   "meta": {
-    "queue_seq": 0,
-    "log_seq": 0
+    "queue_seq": 1,
+    "log_seq": 2
   }
 }

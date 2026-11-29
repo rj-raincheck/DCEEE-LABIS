@@ -47,7 +47,7 @@ export const LiveQueueModal: React.FC<LiveQueueModalProps> = ({ open, onClose })
     >
       <div className="modal-card modal-card--lg">
         <div className="modal-header">
-          <h3 id="queue-viewer-title">Live Borrowing Queue (FIFO)</h3>
+          <h3 id="queue-viewer-title">Live Borrowing Queue</h3>
           <button type="button" className="modal-close" aria-label="Close" onClick={onClose}>
             &times;
           </button>
