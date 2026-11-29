@@ -26,7 +26,7 @@ class IDCheck:
         return(student_id.isascii() and student_id.isdigit() and self.min <= len(student_id) <self.max)
 
     def error_message(self):
-        return f"Inavlid Student Number. Must be between 8 to 11 digits"
+        return f"Inavlid Student Number. Must be between 9 to 11 digits"
 
 student_id_validator = IDCheck()
 def create_app(persistence=None):
