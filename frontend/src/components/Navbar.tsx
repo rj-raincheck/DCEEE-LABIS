@@ -24,20 +24,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   onBackToStudent,
   onAdminLogout,
 }) => {
-  const statusClass =
-    dbMode === "firebase_firestore"
-      ? "status-chip status-chip--live"
-      : dbMode === "local_fallback"
-      ? "status-chip status-chip--local"
-      : "status-chip status-chip--muted";
-
-  const statusLabel =
-    dbMode === "firebase_firestore"
-      ? "Firebase Firestore (Live)"
-      : dbMode === "local_fallback"
-      ? "Local Fallback DB"
-      : "Connecting...";
-
   return (
     <header className="navbar">
       <div className="navbar-inner container">
@@ -59,11 +45,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
 
         <div className="nav-actions">
-          <span className={statusClass} title={dbMessage}>
-            <span className="status-dot" />
-            <span>{statusLabel}</span>
-          </span>
-
+          
           {view === "student" ? (
             <div className="nav-group">
               <button type="button" className="btn btn-ghost" onClick={onOpenQueue}>
