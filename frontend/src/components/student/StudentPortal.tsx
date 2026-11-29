@@ -145,10 +145,6 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       <div className="page-intro">
         <div>
           <h2>Laboratory Equipment Catalog &amp; Digital Request Form</h2>
-          <p>
-            Browse real-time DCEEE equipment availability and submit your borrowing request
-            directly to the FIFO queue.
-          </p>
         </div>
         <div className="quick-metrics">
           <div className="mini-stat">

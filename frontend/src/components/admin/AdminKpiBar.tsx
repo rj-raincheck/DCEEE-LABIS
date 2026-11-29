@@ -22,7 +22,7 @@ export const AdminKpiBar: React.FC<AdminKpiBarProps> = ({ stats }) => {
         <div className="kpi-card kpi-card--gold">
           <span className="kpi-label">Pending Queue</span>
           <strong>{stats?.pending_queue_count ?? 0}</strong>
-          <span className="kpi-sub">FIFO Deque Entries</span>
+          <span className="kpi-sub">Pending Borrow Requests</span>
         </div>
         <div className="kpi-card kpi-card--blue">
           <span className="kpi-label">Active Checkouts</span>
@@ -41,15 +41,13 @@ export const AdminKpiBar: React.FC<AdminKpiBarProps> = ({ stats }) => {
         <div className="adt-item">
           <span className="adt-badge">Hash Table</span>
           <span>
-            Catalog: <strong>{stats?.total_equipment_types ?? 0}</strong> records &middot; Lookup{" "}
-            <code>O(1)</code>
+            Catalog: <strong>{stats?.total_equipment_types ?? 0}</strong> records
           </span>
         </div>
         <div className="adt-item">
-          <span className="adt-badge">Queue (deque)</span>
+          <span className="adt-badge">Queue</span>
           <span>
-            Front: <code>{stats?.front_of_queue_id ?? "EMPTY"}</code> &middot; Dequeue{" "}
-            <code>O(1)</code>
+            Front: <strong>{stats?.front_of_queue_id ?? "EMPTY"}</strong>
           </span>
         </div>
         <div className="adt-item">

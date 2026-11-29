@@ -22,16 +22,13 @@ export const PendingQueueTab: React.FC<PendingQueueTabProps> = ({ queue, onProce
     <div className="card">
       <div className="card-header">
         <div className="card-title-row">
-          <h3>Pending Borrowing Queue (Strict FIFO Order)</h3>
-          <span className="muted-text">
-            Only Position #1 (Front of Queue) can be dequeued via Approve or Deny.
-          </span>
+          <h3>Pending Borrowing Queue</h3>
         </div>
       </div>
 
       <div className="card-body queue-cards-list">
         {queue.length === 0 ? (
-          <div className="empty-state">No pending borrowing requests in the FIFO queue.</div>
+          <div className="empty-state">No pending borrowing requests.</div>
         ) : (
           queue.map((req, idx) => {
             const isFront = idx === 0;
@@ -44,7 +41,7 @@ export const PendingQueueTab: React.FC<PendingQueueTabProps> = ({ queue, onProce
                   <div>
                     <span className="queue-pos-pill">
                       {isFront
-                        ? "FRONT OF QUEUE (#1) · READY TO DEQUEUE"
+                        ? "Front of Queue"
                         : `Queue Position #${req.queue_position ?? idx + 1}`}
                     </span>
                     <h4 style={{ marginTop: 8, fontSize: 15 }}>
@@ -92,7 +89,7 @@ export const PendingQueueTab: React.FC<PendingQueueTabProps> = ({ queue, onProce
                   </div>
                 ) : (
                   <div className="muted-text" style={{ fontSize: 12 }}>
-                    Waiting behind Position #1 (Strict FIFO enforcement).
+                    Waiting behind Position #1
                   </div>
                 )}
               </div>
