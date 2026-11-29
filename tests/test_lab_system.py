@@ -5,6 +5,7 @@ Run with: python -m unittest discover -s tests -v
 """
 
 import unittest
+from backend.core.inventory_seed import CPE_ITEMS, ECE_ITEMS, EE_ITEMS
 from backend.core.lab_system import LabSystemManager
 
 
@@ -14,11 +15,11 @@ class TestDCEELabSystem(unittest.TestCase):
         self.mgr.initialize()
 
     def test_seed_inventory_count(self):
-        # 44 EE + 27 CPE + 17 ECE = 88 official items
-        self.assertEqual(len(self.mgr.catalog.inventory), 88)
+        expected_total = len(EE_ITEMS) + len(CPE_ITEMS) + len(ECE_ITEMS)
+        self.assertEqual(len(self.mgr.catalog.inventory), expected_total)
         self.assertIn("EE-01", self.mgr.catalog.inventory)
-        self.assertIn("CPE-27", self.mgr.catalog.inventory)
-        self.assertIn("ECE-17", self.mgr.catalog.inventory)
+        self.assertIn(f"CPE-{len(CPE_ITEMS):02d}", self.mgr.catalog.inventory)
+        self.assertIn(f"ECE-{len(ECE_ITEMS):02d}", self.mgr.catalog.inventory)
 
     def test_tc01_valid_enqueue(self):
         ok, msg, req = self.mgr.submit_borrow_request(
@@ -105,19 +106,24 @@ class TestDCEELabSystem(unittest.TestCase):
         self.assertEqual(self.mgr.borrow_logs[-1]["action"], "RETURNED")
 
     def test_tc12_tc13_tc14_add_duplicate_delete_equipment(self):
+        expected_next_ee = f"EE-{len(EE_ITEMS) + 1:02d}"
         ok, _, item = self.mgr.add_equipment("EE", "Resistor Kit", 10, "Assorted 1/4W")
         self.assertTrue(ok)
-        self.assertEqual(item["item_code"], "EE-45")
+        self.assertEqual(item["item_code"], expected_next_ee)
 
         dup_ok, _, _ = self.mgr.add_equipment("EE", "Duplicate", 5, custom_code="EE-01")
         self.assertFalse(dup_ok)
 
-        del_ok, _ = self.mgr.delete_equipment("EE-45")
+        del_ok, _ = self.mgr.delete_equipment(expected_next_ee)
         self.assertTrue(del_ok)
-        self.assertIsNone(self.mgr.catalog.lookup("EE-45"))
+        self.assertIsNone(self.mgr.catalog.lookup(expected_next_ee))
 
     def test_student_id_tracking(self):
-        self.mgr.submit_borrow_request("251019999", "Tracker Student", [{"item_id": "CPE-15", "quantity": 2}])
+        # CPE-07 (Logic probe) has stock 5 in the updated seed catalog
+        ok_req, msg, _ = self.mgr.submit_borrow_request(
+            "251019999", "Tracker Student", [{"item_id": "CPE-07", "quantity": 2}]
+        )
+        self.assertTrue(ok_req, msg)
         ok, _, data = self.mgr.search_by_student_id("251019999")
         self.assertTrue(ok)
         self.assertEqual(len(data["pending_queue"]), 1)
