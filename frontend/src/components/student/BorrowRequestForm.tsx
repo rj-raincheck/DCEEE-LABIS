@@ -130,7 +130,7 @@ export const BorrowRequestForm: React.FC<BorrowRequestFormProps> = ({
                 id="borrower-id"
                 value={borrowerId}
                 onChange={(e) => setBorrowerId(e.target.value)}
-                placeholder="e.g., 251015011"
+                placeholder="e.g., 251015067"
                 required
               />
             </div>
@@ -143,7 +143,7 @@ export const BorrowRequestForm: React.FC<BorrowRequestFormProps> = ({
                 id="borrower-name"
                 value={borrowerName}
                 onChange={(e) => setBorrowerName(e.target.value)}
-                placeholder="e.g., Juan Dela Cruz"
+                placeholder="e.g., Cloud Benedict A. Zamudio"
                 required
               />
             </div>
