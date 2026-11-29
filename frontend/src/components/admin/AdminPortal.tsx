@@ -133,8 +133,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({
 
     const csvContent = [headers, ...rows]
       .map((r) => r.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(","))
-      .join("
-");
+      .join("\n");
 
     const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);

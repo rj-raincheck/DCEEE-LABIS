@@ -53,8 +53,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             </svg>
           </div>
           <div className="brand-text">
-            <h1>DCEEE Laboratory System</h1>
-            <p>Cavite State University &middot; CEIT Inventory &amp; Borrowing</p>
+            <h1>DCEEE LABIS v1.2</h1>
+            <p>Laboratory Inventory System</p>
           </div>
         </div>
 
@@ -89,7 +89,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           ) : (
             <div className="nav-group">
-              <span className="admin-role-badge">DCEEE Admin Mode</span>
+              <span className="admin-role-badge">LABIS Admin Mode</span>
               <button type="button" className="btn btn-outline" onClick={onBackToStudent}>
                 Student View
               </button>

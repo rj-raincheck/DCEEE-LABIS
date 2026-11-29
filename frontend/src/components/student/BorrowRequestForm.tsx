@@ -178,7 +178,7 @@ export const BorrowRequestForm: React.FC<BorrowRequestFormProps> = ({
 
           {/* Quick Code Add (Hash Table O(1) Direct Lookup) */}
           <div className="quick-add-box">
-            <label htmlFor="quick-code-input">Quick Add by Item Code (O(1) Lookup)</label>
+            <label htmlFor="quick-code-input">Quick Add by Item Code</label>
             <div className="quick-add-row">
               <input
                 type="text"
@@ -270,10 +270,6 @@ export const BorrowRequestForm: React.FC<BorrowRequestFormProps> = ({
           >
             {submitting ? "Submitting Request..." : "Confirm & Join Borrowing Queue"}
           </button>
-          <p className="form-footnote">
-            Stock is reserved immediately upon enqueueing and awaits DCEEE faculty approval in FIFO
-            order.
-          </p>
         </form>
       </div>
     </aside>

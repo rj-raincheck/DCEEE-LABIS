@@ -130,8 +130,6 @@ export const App: React.FC = () => {
         )}
       </main>
 
-      <Footer />
-
       <AdminLoginModal
         open={adminLoginOpen}
         onClose={() => setAdminLoginOpen(false)}
