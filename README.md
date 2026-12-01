@@ -8,7 +8,7 @@ Full-stack web application (**React + TypeScript `.tsx`**, **Python Flask**) for
 
 - **Frontend:** React 18, TypeScript (`.tsx`), Vite, modular CSS
 - **Backend:** Python 3, Flask REST API, custom CPEN60 ADTs (Hash Table, FIFO Queue `deque`, Arrays)
-- **Database:** Firebase Firestore (`firebase-admin` SDK) with automatic local JSON fallback for zero-config testing
+- **Database:** Local JSON fallback
 
 ---
 
@@ -33,7 +33,7 @@ Full-stack web application (**React + TypeScript `.tsx`**, **Python Flask**) for
 dceee-lab-inventory-system/
 ├── run.py                                  # Flask backend launcher
 ├── requirements.txt                        # Python dependencies
-├── .env.example                            # Admin password & Firebase config template
+├── .env.example                            # Admin password
 ├── firestore.rules                         # Firestore security rules
 ├── backend/
 │   ├── app.py                              # Flask REST API + serves frontend/dist in production
@@ -42,7 +42,7 @@ dceee-lab-inventory-system/
 │   │   ├── inventory_seed.py               # All 88 official DCEEE items (EE, CPE, ECE)
 │   │   └── lab_system.py                   # Hash Table, FIFO Queue (deque), Arrays
 │   └── services/
-│       └── firebase_service.py             # Firebase Firestore persistence + local fallback
+│       └── local_storage.py                # Local fallback persistence
 ├── frontend/
 │   ├── index.html                          # Vite root HTML
 │   ├── package.json                        # React 18, TypeScript, Vite
@@ -84,6 +84,8 @@ dceee-lab-inventory-system/
 ---
 
 ## Setup & Installation
+As of December 1, 2026, the DCEEE LABIS project is deployed via Railway: <final link tba>
+If you want to test out the program locally via source code, follow these steps.
 
 ### 1. Backend Setup
 ```bash
@@ -129,3 +131,6 @@ Open **http://127.0.0.1:5000** — Flask serves the compiled React production bu
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+Note: The program runs on a local JSON database. To reset it, turn off the Python backend, then delete the JSON file in backend/data.
+Once the backend is restarted, a new JSON file will be created.
