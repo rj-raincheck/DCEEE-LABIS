@@ -36,17 +36,22 @@ code, .mono, .mono-input {
 .app-shell--student {
   background-image:
     linear-gradient(rgba(248, 250, 252, 0.30), rgba(248, 250, 252, 0.30)),
-    url("/images/student-bg.jpg");
-    background-size: cover;
-    display: grid;
+    image-set(
+      url("/images/student-bg.avif") type("image/avif"),
+      url("/images/student-bg.jpg") type("image/jpeg"),
+      url("/images/student-bg.webp") type("image/webp")
+    );
 }
 
 .app-shell--admin {
   background-image:
     linear-gradient(rgba(248, 250, 252, 0.5), rgba(248, 250, 252, 0.75), rgba(248, 250, 252, 0.5)),
-    url("/images/admin-bg.png");
+    image-set(
+      url("/images/admin-bg.avif") type("image/avif"),
+      url("/images/admin-bg.webp") type("image/webp"),
+      url("/images/admin-bg.png") type("image/png")
+    );
 }
-
 .container {
   width: 100%;
   max-width: 1380px;
