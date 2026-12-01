@@ -42,13 +42,10 @@ export const InventoryTable: React.FC<InventoryTableProps> = ({
   onAddToCart,
 }) => {
   return (
-    <div className="card catalog-card">
+    <div className="card borrow-card">
       <div className="card-header">
         <div className="card-title-row">
           <h3>Laboratory Inventory</h3>
-          {exactO1Match && (
-            <span className="badge badge-gold">Hash Table O(1) Exact Code Match</span>
-          )}
         </div>
 
         <div className="filter-bar">

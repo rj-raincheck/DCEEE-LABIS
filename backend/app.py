@@ -1,6 +1,6 @@
 """
 Flask REST API & Production Static Server for the CvSU DCEEE Laboratory Inventory System.
-Bridges the React + TypeScript (.tsx) frontend with the Python ADT backend and Firebase Firestore.
+Bridges the React + TypeScript (.tsx) frontend with the Python ADT backend
 - In development: Vite serves the .tsx frontend on http://localhost:5173 and proxies /api -> http://127.0.0.1:5000.
 - In production: Run `npm run build` inside frontend/ and Flask serves frontend/dist automatically.
 """
@@ -10,11 +10,10 @@ from functools import wraps
 from pathlib import Path
 from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
-
 from backend.config import Config
 from backend.core.inventory_seed import PROGRAMS
 from backend.core.lab_system import LabSystemManager
-from backend.services.firebase_service import FirebaseService
+from backend.services.local_storage import LocalStorageService
 
 class IDCheck:
     def __init__(self,min=9, max=11):
@@ -26,7 +25,7 @@ class IDCheck:
         return(student_id.isascii() and student_id.isdigit() and self.min <= len(student_id) <self.max)
 
     def error_message(self):
-        return f"Inavlid Student Number. Must be between 9 to 11 digits"
+        return f"Invalid student number. Must be between 9 to 11 digits"
 
 student_id_validator = IDCheck()
 def create_app(persistence=None):
@@ -35,7 +34,7 @@ def create_app(persistence=None):
     app.config["SECRET_KEY"] = Config.SECRET_KEY
     CORS(app)
 
-    db_service = persistence if persistence is not None else FirebaseService()
+    db_service = persistence if persistence is not None else LocalStorageService()
     manager = LabSystemManager(persistence=db_service)
     manager.initialize()
 

@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AdminLoginModal } from "./components/admin/AdminLoginModal";
 import { AdminPortal } from "./components/admin/AdminPortal";
-import { Footer } from "./components/Footer";
 import { Navbar } from "./components/Navbar";
 import { LiveQueueModal } from "./components/student/LiveQueueModal";
 import { StudentPortal } from "./components/student/StudentPortal";
@@ -96,7 +95,7 @@ export const App: React.FC = () => {
   }, [fetchSystemStatus]);
 
   return (
-    <>
+    <div className={`app-shell app-shell--${view}`}>
       <Navbar
         view={view}
         dbMode={dbMode}
@@ -148,7 +147,7 @@ export const App: React.FC = () => {
       />
 
       <ToastStack toasts={toasts} />
-    </>
+    </div>
   );
 };
 

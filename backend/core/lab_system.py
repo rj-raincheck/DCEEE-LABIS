@@ -187,16 +187,15 @@ class LaboratoryInventory:
 
         if q_upper and q_upper in self.inventory:
             item = self.inventory[q_upper]
+            item.refresh_status()
             exact_hit = True
-            if item.current_free_stock <= 0: 
-                return [], True
             if (program == "ALL" or item.program == program) and (
                 status == "ALL" or item.status == status
             ):
                 return [item.to_dict(q_upper)], True
 
         results = []
-        seen_items = set() 
+        seen_items = set()
         for code, item in self.inventory.items():
             item.refresh_status()
             if program != "ALL" and item.program != program:
@@ -210,9 +209,6 @@ class LaboratoryInventory:
                     and q_lower not in item.specifications.lower()
                 ):
                     continue
-
-            if item.current_free_stock <= 0:
-                continue
 
             item_key = (item.program, item.name.strip().lower())
             if item_key in seen_items:

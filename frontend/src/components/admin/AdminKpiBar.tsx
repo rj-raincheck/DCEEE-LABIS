@@ -39,19 +39,16 @@ export const AdminKpiBar: React.FC<AdminKpiBarProps> = ({ stats }) => {
       {/* Live CPEN60 Data Structure Inspector Strip */}
       <div className="adt-strip">
         <div className="adt-item">
-          <span className="adt-badge">Hash Table</span>
           <span>
             Catalog: <strong>{stats?.total_equipment_types ?? 0}</strong> records
           </span>
         </div>
         <div className="adt-item">
-          <span className="adt-badge">Queue</span>
           <span>
             Front: <strong>{stats?.front_of_queue_id ?? "EMPTY"}</strong>
           </span>
         </div>
         <div className="adt-item">
-          <span className="adt-badge">Arrays (list)</span>
           <span>
             Active: <strong>{stats?.active_checkouts_count ?? 0}</strong> &middot; Audit Logs:{" "}
             <strong>{stats?.borrow_logs_count ?? 0}</strong>

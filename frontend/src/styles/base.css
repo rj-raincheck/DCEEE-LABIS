@@ -25,6 +25,28 @@ code, .mono, .mono-input {
   display: none !important;
 }
 
+.app-shell {
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.app-shell--student {
+  background-image:
+    linear-gradient(rgba(248, 250, 252, 0.30), rgba(248, 250, 252, 0.30)),
+    url("/images/student-bg.jpg");
+    background-size: cover;
+    display: grid;
+}
+
+.app-shell--admin {
+  background-image:
+    linear-gradient(rgba(248, 250, 252, 0.5), rgba(248, 250, 252, 0.75), rgba(248, 250, 252, 0.5)),
+    url("/images/admin-bg.png");
+}
+
 .container {
   width: 100%;
   max-width: 1380px;
@@ -60,14 +82,6 @@ code, .mono, .mono-input {
   width: 15px;
   height: 15px;
   flex-shrink: 0;
-}
-
-.footer {
-  border-top: 1px solid var(--border-color);
-  background: var(--bg-surface);
-  padding: 16px 0;
-  color: var(--text-muted);
-  font-size: 12.5px;
 }
 
 .footer-inner {

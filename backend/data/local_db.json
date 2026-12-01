@@ -13,7 +13,7 @@
     },
     "EE-02": {
       "item_code": "EE-02",
-      "name": "Digital Multimeter (DMM)",
+      "name": "Digital Multimeter",
       "program": "EE",
       "specifications": "BS EE Laboratory Equipment",
       "available_quantity": 5,
@@ -46,17 +46,6 @@
     },
     "EE-05": {
       "item_code": "EE-05",
-      "name": "Desktop Computer",
-      "program": "EE",
-      "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 40,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 40,
-      "status": "Available"
-    },
-    "EE-06": {
-      "item_code": "EE-06",
       "name": "Function Generator",
       "program": "EE",
       "specifications": "BS EE Laboratory Equipment",
@@ -66,9 +55,20 @@
       "free_quantity": 5,
       "status": "Available"
     },
+    "EE-06": {
+      "item_code": "EE-06",
+      "name": "Semiconductor Devices",
+      "program": "EE",
+      "specifications": "BS EE Laboratory Equipment",
+      "available_quantity": 1,
+      "borrowed_quantity": 0,
+      "damaged_quantity": 0,
+      "free_quantity": 1,
+      "status": "Available"
+    },
     "EE-07": {
       "item_code": "EE-07",
-      "name": "Semiconductor Devices",
+      "name": "FET Fundamentals",
       "program": "EE",
       "specifications": "BS EE Laboratory Equipment",
       "available_quantity": 1,
@@ -79,7 +79,7 @@
     },
     "EE-08": {
       "item_code": "EE-08",
-      "name": "FET Fundamentals",
+      "name": "Operational Amplifier Circuit Board",
       "program": "EE",
       "specifications": "BS EE Laboratory Equipment",
       "available_quantity": 1,
@@ -90,7 +90,7 @@
     },
     "EE-09": {
       "item_code": "EE-09",
-      "name": "Operational Amplifier Circuit Board",
+      "name": "Transducer and Transmitter Training Module",
       "program": "EE",
       "specifications": "BS EE Laboratory Equipment",
       "available_quantity": 1,
@@ -101,7 +101,7 @@
     },
     "EE-10": {
       "item_code": "EE-10",
-      "name": "Transducer and Transmitter Training Module",
+      "name": "PLC Training Module with simulation software",
       "program": "EE",
       "specifications": "BS EE Laboratory Equipment",
       "available_quantity": 1,
@@ -112,7 +112,7 @@
     },
     "EE-11": {
       "item_code": "EE-11",
-      "name": "PLC Training Module with simulation software for PLC",
+      "name": "Circuit Training kit/Module",
       "program": "EE",
       "specifications": "BS EE Laboratory Equipment",
       "available_quantity": 1,
@@ -123,18 +123,18 @@
     },
     "EE-12": {
       "item_code": "EE-12",
-      "name": "Rheostat (variable resistor)",
+      "name": "Three-phase power supply",
       "program": "EE",
       "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 0,
+      "available_quantity": 1,
       "borrowed_quantity": 0,
       "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
+      "free_quantity": 1,
+      "status": "Available"
     },
     "EE-13": {
       "item_code": "EE-13",
-      "name": "Circuit Training kit/Module Analog/digital Multimeter",
+      "name": "Single-phase wattmeter",
       "program": "EE",
       "specifications": "BS EE Laboratory Equipment",
       "available_quantity": 1,
@@ -145,51 +145,51 @@
     },
     "EE-14": {
       "item_code": "EE-14",
-      "name": "Calibrated potentiometer",
+      "name": "Lamp loads",
       "program": "EE",
       "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 0,
+      "available_quantity": 1,
       "borrowed_quantity": 0,
       "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
+      "free_quantity": 1,
+      "status": "Available"
     },
     "EE-15": {
       "item_code": "EE-15",
-      "name": "Variable resistive load",
+      "name": "3-phase inductive load",
       "program": "EE",
       "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 0,
+      "available_quantity": 1,
       "borrowed_quantity": 0,
       "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
+      "free_quantity": 1,
+      "status": "Available"
     },
     "EE-16": {
       "item_code": "EE-16",
-      "name": "Computer-aided circuit analysis software",
+      "name": "DC compound machine",
       "program": "EE",
       "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 0,
+      "available_quantity": 1,
       "borrowed_quantity": 0,
       "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
+      "free_quantity": 1,
+      "status": "Available"
     },
     "EE-17": {
       "item_code": "EE-17",
-      "name": "Dual trace oscilloscope",
+      "name": "Cage rotor induction machine",
       "program": "EE",
       "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 0,
+      "available_quantity": 1,
       "borrowed_quantity": 0,
       "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
+      "free_quantity": 1,
+      "status": "Available"
     },
     "EE-18": {
       "item_code": "EE-18",
-      "name": "Available freeware for circuit analysis (capable of doing DC analysis, transient analysis, AC analysis)",
+      "name": "Slip ring machine",
       "program": "EE",
       "specifications": "BS EE Laboratory Equipment",
       "available_quantity": 1,
@@ -200,226 +200,6 @@
     },
     "EE-19": {
       "item_code": "EE-19",
-      "name": "Variable resistive, inductive, capacitive load",
-      "program": "EE",
-      "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "EE-20": {
-      "item_code": "EE-20",
-      "name": "Circuit training kit/module",
-      "program": "EE",
-      "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 1,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 1,
-      "status": "Available"
-    },
-    "EE-21": {
-      "item_code": "EE-21",
-      "name": "Three-phase power supply",
-      "program": "EE",
-      "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 1,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 1,
-      "status": "Available"
-    },
-    "EE-22": {
-      "item_code": "EE-22",
-      "name": "Single-phase wattmeter",
-      "program": "EE",
-      "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 1,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 1,
-      "status": "Available"
-    },
-    "EE-23": {
-      "item_code": "EE-23",
-      "name": "Lamp loads",
-      "program": "EE",
-      "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 1,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 1,
-      "status": "Available"
-    },
-    "EE-24": {
-      "item_code": "EE-24",
-      "name": "3-phase inductive load",
-      "program": "EE",
-      "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 1,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 1,
-      "status": "Available"
-    },
-    "EE-25": {
-      "item_code": "EE-25",
-      "name": "Rheostat",
-      "program": "EE",
-      "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "EE-26": {
-      "item_code": "EE-26",
-      "name": "Two-winding transformer",
-      "program": "EE",
-      "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "EE-27": {
-      "item_code": "EE-27",
-      "name": "Available freeware for circuit analysis (capable of doing DC analysis, transient analysis, AC analysis)",
-      "program": "EE",
-      "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "EE-28": {
-      "item_code": "EE-28",
-      "name": "Variable autotransformer (VARIAC)",
-      "program": "EE",
-      "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "EE-29": {
-      "item_code": "EE-29",
-      "name": "Three-phase transformer",
-      "program": "EE",
-      "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "EE-30": {
-      "item_code": "EE-30",
-      "name": "Single-phase two-winding transformer (with 50% and 86.6% taps on both primary and secondary)",
-      "program": "EE",
-      "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "EE-31": {
-      "item_code": "EE-31",
-      "name": "DC compound machine",
-      "program": "EE",
-      "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 1,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 1,
-      "status": "Available"
-    },
-    "EE-32": {
-      "item_code": "EE-32",
-      "name": "Cage rotor induction machine",
-      "program": "EE",
-      "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 1,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 1,
-      "status": "Available"
-    },
-    "EE-33": {
-      "item_code": "EE-33",
-      "name": "Slip ring machine",
-      "program": "EE",
-      "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 1,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 1,
-      "status": "Available"
-    },
-    "EE-34": {
-      "item_code": "EE-34",
-      "name": "Torque meter",
-      "program": "EE",
-      "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "EE-35": {
-      "item_code": "EE-35",
-      "name": "Phase sequence indicator",
-      "program": "EE",
-      "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "EE-36": {
-      "item_code": "EE-36",
-      "name": "Data management system",
-      "program": "EE",
-      "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "EE-37": {
-      "item_code": "EE-37",
-      "name": "Available freeware for analysis of AC machine characteristics and performance",
-      "program": "EE",
-      "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "EE-38": {
-      "item_code": "EE-38",
-      "name": "RLC meter",
-      "program": "EE",
-      "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "EE-39": {
-      "item_code": "EE-39",
       "name": "Experimental Module for sensors, transducers, transmitters, and actuators",
       "program": "EE",
       "specifications": "BS EE Laboratory Equipment",
@@ -429,30 +209,8 @@
       "free_quantity": 1,
       "status": "Available"
     },
-    "EE-40": {
-      "item_code": "EE-40",
-      "name": "Training Module for analog Data acquisition, conversion, and digital data recording and retrieval",
-      "program": "EE",
-      "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "EE-41": {
-      "item_code": "EE-41",
-      "name": "Temperature Control Training Module",
-      "program": "EE",
-      "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "EE-42": {
-      "item_code": "EE-42",
+    "EE-20": {
+      "item_code": "EE-20",
       "name": "Pressure Control Training Module",
       "program": "EE",
       "specifications": "BS EE Laboratory Equipment",
@@ -462,184 +220,8 @@
       "free_quantity": 1,
       "status": "Available"
     },
-    "EE-43": {
-      "item_code": "EE-43",
-      "name": "Flow rate and Level Measurement Training Module",
-      "program": "EE",
-      "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "EE-44": {
-      "item_code": "EE-44",
-      "name": "PID Controller Training Module",
-      "program": "EE",
-      "specifications": "BS EE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
     "CPE-01": {
       "item_code": "CPE-01",
-      "name": "Complete set of computer system",
-      "program": "CPE",
-      "specifications": "BSCPE Laboratory Equipment",
-      "available_quantity": 40,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 40,
-      "status": "Available"
-    },
-    "CPE-02": {
-      "item_code": "CPE-02",
-      "name": "Computer-aided design software",
-      "program": "CPE",
-      "specifications": "BSCPE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "CPE-03": {
-      "item_code": "CPE-03",
-      "name": "Circuits trainer",
-      "program": "CPE",
-      "specifications": "BSCPE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "CPE-04": {
-      "item_code": "CPE-04",
-      "name": "Watt meter",
-      "program": "CPE",
-      "specifications": "BSCPE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "CPE-05": {
-      "item_code": "CPE-05",
-      "name": "Function generator",
-      "program": "CPE",
-      "specifications": "BSCPE Laboratory Equipment",
-      "available_quantity": 5,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 5,
-      "status": "Available"
-    },
-    "CPE-06": {
-      "item_code": "CPE-06",
-      "name": "Oscilloscope",
-      "program": "CPE",
-      "specifications": "BSCPE Laboratory Equipment",
-      "available_quantity": 7,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 7,
-      "status": "Available"
-    },
-    "CPE-07": {
-      "item_code": "CPE-07",
-      "name": "Balanced 3-phase source",
-      "program": "CPE",
-      "specifications": "BSCPE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "CPE-08": {
-      "item_code": "CPE-08",
-      "name": "Breadboard",
-      "program": "CPE",
-      "specifications": "BSCPE Laboratory Equipment",
-      "available_quantity": 41,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 41,
-      "status": "Available"
-    },
-    "CPE-09": {
-      "item_code": "CPE-09",
-      "name": "Transistor amplifier circuit board",
-      "program": "CPE",
-      "specifications": "BSCPE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "CPE-10": {
-      "item_code": "CPE-10",
-      "name": "FET fundamentals circuit board",
-      "program": "CPE",
-      "specifications": "BSCPE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "CPE-11": {
-      "item_code": "CPE-11",
-      "name": "Transistor power amplifier circuit board",
-      "program": "CPE",
-      "specifications": "BSCPE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "CPE-12": {
-      "item_code": "CPE-12",
-      "name": "Programming language environment",
-      "program": "CPE",
-      "specifications": "BSCPE Laboratory Equipment",
-      "available_quantity": 1,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 1,
-      "status": "Available"
-    },
-    "CPE-13": {
-      "item_code": "CPE-13",
-      "name": "Computer-aided design software",
-      "program": "CPE",
-      "specifications": "BSCPE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "CPE-14": {
-      "item_code": "CPE-14",
-      "name": "Open or commercial simulation tools in Logic Circuits and Design",
-      "program": "CPE",
-      "specifications": "BSCPE Laboratory Equipment",
-      "available_quantity": 1,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 1,
-      "status": "Available"
-    },
-    "CPE-15": {
-      "item_code": "CPE-15",
       "name": "Logic probe",
       "program": "CPE",
       "specifications": "BSCPE Laboratory Equipment",
@@ -649,8 +231,8 @@
       "free_quantity": 5,
       "status": "Available"
     },
-    "CPE-16": {
-      "item_code": "CPE-16",
+    "CPE-02": {
+      "item_code": "CPE-02",
       "name": "Complete set of PCB etching tools",
       "program": "CPE",
       "specifications": "BSCPE Laboratory Equipment",
@@ -660,8 +242,8 @@
       "free_quantity": 1,
       "status": "Available"
     },
-    "CPE-17": {
-      "item_code": "CPE-17",
+    "CPE-03": {
+      "item_code": "CPE-03",
       "name": "Complete set of network cable fabrication tools",
       "program": "CPE",
       "specifications": "BSCPE Laboratory Equipment",
@@ -671,30 +253,8 @@
       "free_quantity": 5,
       "status": "Available"
     },
-    "CPE-18": {
-      "item_code": "CPE-18",
-      "name": "NIC",
-      "program": "CPE",
-      "specifications": "BSCPE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "CPE-19": {
-      "item_code": "CPE-19",
-      "name": "Network operating system",
-      "program": "CPE",
-      "specifications": "BSCPE Laboratory Equipment",
-      "available_quantity": 1,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 1,
-      "status": "Available"
-    },
-    "CPE-20": {
-      "item_code": "CPE-20",
+    "CPE-04": {
+      "item_code": "CPE-04",
       "name": "Switch/hub",
       "program": "CPE",
       "specifications": "BSCPE Laboratory Equipment",
@@ -704,8 +264,8 @@
       "free_quantity": 3,
       "status": "Available"
     },
-    "CPE-21": {
-      "item_code": "CPE-21",
+    "CPE-05": {
+      "item_code": "CPE-05",
       "name": "Router",
       "program": "CPE",
       "specifications": "BSCPE Laboratory Equipment",
@@ -715,19 +275,8 @@
       "free_quantity": 2,
       "status": "Available"
     },
-    "CPE-22": {
-      "item_code": "CPE-22",
-      "name": "Microprocessor or microcontroller",
-      "program": "CPE",
-      "specifications": "BSCPE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "CPE-23": {
-      "item_code": "CPE-23",
+    "CPE-06": {
+      "item_code": "CPE-06",
       "name": "I/O devices",
       "program": "CPE",
       "specifications": "BSCPE Laboratory Equipment",
@@ -737,107 +286,8 @@
       "free_quantity": 1,
       "status": "Available"
     },
-    "CPE-24": {
-      "item_code": "CPE-24",
-      "name": "Open or commercial simulation tools in Embedded Systems",
-      "program": "CPE",
-      "specifications": "BSCPE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "CPE-25": {
-      "item_code": "CPE-25",
-      "name": "Graphing software",
-      "program": "CPE",
-      "specifications": "BSCPE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "CPE-26": {
-      "item_code": "CPE-26",
-      "name": "Mathematical software",
-      "program": "CPE",
-      "specifications": "BSCPE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "CPE-27": {
-      "item_code": "CPE-27",
-      "name": "Open or commercial simulation tools in I... (name cut off in photo)",
-      "program": "CPE",
-      "specifications": "BSCPE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
     "ECE-01": {
       "item_code": "ECE-01",
-      "name": "Power Supplies",
-      "program": "ECE",
-      "specifications": "BS ECE Laboratory Equipment",
-      "available_quantity": 41,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 41,
-      "status": "Available"
-    },
-    "ECE-02": {
-      "item_code": "ECE-02",
-      "name": "Signal Generators",
-      "program": "ECE",
-      "specifications": "BS ECE Laboratory Equipment",
-      "available_quantity": 5,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 5,
-      "status": "Available"
-    },
-    "ECE-03": {
-      "item_code": "ECE-03",
-      "name": "Oscilloscope",
-      "program": "ECE",
-      "specifications": "BS ECE Laboratory Equipment",
-      "available_quantity": 7,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 7,
-      "status": "Available"
-    },
-    "ECE-04": {
-      "item_code": "ECE-04",
-      "name": "Curve Trace",
-      "program": "ECE",
-      "specifications": "BS ECE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "ECE-05": {
-      "item_code": "ECE-05",
-      "name": "Digital Multimeter",
-      "program": "ECE",
-      "specifications": "BS ECE Laboratory Equipment",
-      "available_quantity": 5,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 5,
-      "status": "Available"
-    },
-    "ECE-06": {
-      "item_code": "ECE-06",
       "name": "Spectrum Analyzer",
       "program": "ECE",
       "specifications": "BS ECE Laboratory Equipment",
@@ -847,20 +297,9 @@
       "free_quantity": 2,
       "status": "Available"
     },
-    "ECE-07": {
-      "item_code": "ECE-07",
-      "name": "Logic Analyzer",
-      "program": "ECE",
-      "specifications": "BS ECE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "ECE-08": {
-      "item_code": "ECE-08",
-      "name": "PLC",
+    "ECE-02": {
+      "item_code": "ECE-02",
+      "name": "Programmable Logic Controller",
       "program": "ECE",
       "specifications": "BS ECE Laboratory Equipment",
       "available_quantity": 1,
@@ -869,19 +308,8 @@
       "free_quantity": 1,
       "status": "Available"
     },
-    "ECE-09": {
-      "item_code": "ECE-09",
-      "name": "Signal Processing Software",
-      "program": "ECE",
-      "specifications": "BS ECE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "ECE-10": {
-      "item_code": "ECE-10",
+    "ECE-03": {
+      "item_code": "ECE-03",
       "name": "Analog Communications Trainer",
       "program": "ECE",
       "specifications": "BS ECE Laboratory Equipment",
@@ -891,8 +319,8 @@
       "free_quantity": 2,
       "status": "Available"
     },
-    "ECE-11": {
-      "item_code": "ECE-11",
+    "ECE-04": {
+      "item_code": "ECE-04",
       "name": "Digital Communications Trainer",
       "program": "ECE",
       "specifications": "BS ECE Laboratory Equipment",
@@ -902,30 +330,8 @@
       "free_quantity": 2,
       "status": "Available"
     },
-    "ECE-12": {
-      "item_code": "ECE-12",
-      "name": "Data Communications Equipment",
-      "program": "ECE",
-      "specifications": "BS ECE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "ECE-13": {
-      "item_code": "ECE-13",
-      "name": "Transmission Lines Trainer",
-      "program": "ECE",
-      "specifications": "BS ECE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "ECE-14": {
-      "item_code": "ECE-14",
+    "ECE-05": {
+      "item_code": "ECE-05",
       "name": "Antenna Trainer",
       "program": "ECE",
       "specifications": "BS ECE Laboratory Equipment",
@@ -935,8 +341,8 @@
       "free_quantity": 1,
       "status": "Available"
     },
-    "ECE-15": {
-      "item_code": "ECE-15",
+    "ECE-06": {
+      "item_code": "ECE-06",
       "name": "Optical Communications Trainer",
       "program": "ECE",
       "specifications": "BS ECE Laboratory Equipment",
@@ -946,19 +352,8 @@
       "free_quantity": 1,
       "status": "Available"
     },
-    "ECE-16": {
-      "item_code": "ECE-16",
-      "name": "Digital Electronics Trainer",
-      "program": "ECE",
-      "specifications": "BS ECE Laboratory Equipment",
-      "available_quantity": 0,
-      "borrowed_quantity": 0,
-      "damaged_quantity": 0,
-      "free_quantity": 0,
-      "status": "Out of Stock"
-    },
-    "ECE-17": {
-      "item_code": "ECE-17",
+    "ECE-07": {
+      "item_code": "ECE-07",
       "name": "Microcontroller Trainer",
       "program": "ECE",
       "specifications": "BS ECE Laboratory Equipment",
@@ -971,60 +366,9 @@
   },
   "request_queue": {},
   "active_checkouts": {},
-  "borrow_logs": {
-    "LOG-00001": {
-      "log_id": "LOG-00001",
-      "seq": 1,
-      "action": "APPROVED",
-      "request_id": "REQ-20261129171256372",
-      "borrower_id": "25101",
-      "borrower_name": "Rj",
-      "date_borrowed": "26-11-29",
-      "date_logged": "2026-11-29 17:13:09",
-      "date_returned": null,
-      "items": [
-        {
-          "item_id": "EE-18",
-          "item_name": "Available freeware for circuit analysis (capable of doing DC analysis, transient analysis, AC analysis)",
-          "quantity": 1
-        },
-        {
-          "item_id": "EE-20",
-          "item_name": "Circuit training kit/module",
-          "quantity": 1
-        }
-      ],
-      "damaged_items": {},
-      "notes": "Approved from front of FIFO queue."
-    },
-    "LOG-00002": {
-      "log_id": "LOG-00002",
-      "seq": 2,
-      "action": "RETURNED",
-      "request_id": "REQ-20261129171256372",
-      "borrower_id": "25101",
-      "borrower_name": "Rj",
-      "date_borrowed": "26-11-29",
-      "date_logged": "2026-11-29 17:14:51",
-      "date_returned": "2026-11-29",
-      "items": [
-        {
-          "item_id": "EE-18",
-          "item_name": "Available freeware for circuit analysis (capable of doing DC analysis, transient analysis, AC analysis)",
-          "quantity": 1
-        },
-        {
-          "item_id": "EE-20",
-          "item_name": "Circuit training kit/module",
-          "quantity": 1
-        }
-      ],
-      "damaged_items": {},
-      "notes": "All items returned in good condition."
-    }
-  },
+  "borrow_logs": {},
   "meta": {
-    "queue_seq": 1,
-    "log_seq": 2
+    "queue_seq": 0,
+    "log_seq": 0
   }
 }
