@@ -111,7 +111,7 @@ export const BorrowRequestForm: React.FC<BorrowRequestFormProps> = ({
           <div>
             <h3>Digital Borrowing Request</h3>
             <p className="muted-text">
-              Fill out your credentials and select equipment to enqueue.
+              Fill out your credentials and select equipment to borrow.
             </p>
           </div>
           <span className="badge badge-green">

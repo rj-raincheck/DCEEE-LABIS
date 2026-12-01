@@ -1,6 +1,6 @@
 import React from "react";
+import labisLogo from "../../images/labis-logo.svg";
 import type { ViewMode } from "../types";
-
 interface NavbarProps {
   view: ViewMode;
   dbMode: "firebase_firestore" | "local_fallback" | "memory" | "connecting";
@@ -28,24 +28,14 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header className="navbar">
       <div className="navbar-inner container">
         <div className="brand">
-          <div className="brand-emblem" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path
-                d="M9 3h6M10 3v5.5L5.2 17.6A2 2 0 0 0 7 20.5h10a2 2 0 0 0 1.8-2.9L14 8.5V3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <path d="M7.5 15h9" strokeLinecap="round" />
-            </svg>
-          </div>
+          <img src={labisLogo} alt="DCEEE LABIS logo" className="brand-logo" />
           <div className="brand-text">
-            <h1>DCEEE LABIS v1.2</h1>
+            <h1>DCEEE LABIS v1.3</h1>
             <p>Laboratory Inventory System</p>
           </div>
         </div>
 
         <div className="nav-actions">
-          
           {view === "student" ? (
             <div className="nav-group">
               <button type="button" className="btn btn-ghost" onClick={onOpenQueue}>
@@ -55,7 +45,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button type="button" className="btn btn-outline" onClick={onOpenTracker}>
                 Track My Request
               </button>
-              <button type="button" className="btn btn-primary" onClick={onAdminLoginClick}>
+              <button type="button" className="btn btn-login" onClick={onAdminLoginClick}>
                 <svg
                   className="icon-sm"
                   viewBox="0 0 24 24"
@@ -75,7 +65,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button type="button" className="btn btn-outline" onClick={onBackToStudent}>
                 Student View
               </button>
-              <button type="button" className="btn btn-danger-outline" onClick={onAdminLogout}>
+              <button type="button" className="btn btn-danger" onClick={onAdminLogout}>
                 Lock &amp; Logout
               </button>
             </div>

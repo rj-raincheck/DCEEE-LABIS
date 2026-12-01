@@ -150,7 +150,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({
         <div>
           <h2>DCEEE Faculty &amp; Laboratory Administration</h2>
           <p>
-            Process FIFO borrowing requests, inspect equipment returns, manage catalog CRUD, and
+            Process FIFO borrowing requests, inspect equipment returns, manage catalog, and
             review audit logs.
           </p>
         </div>
@@ -183,7 +183,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({
           className={`admin-tab ${activeTab === "inventory" ? "active" : ""}`}
           onClick={() => setActiveTab("inventory")}
         >
-          Inventory Catalog (CRUD)
+          Inventory Catalog
         </button>
         <button
           type="button"

@@ -1,15 +1,16 @@
 :root {
-  /* CvSU DCEEE Brand Palette */
-  --brand-primary: #14532d;
-  --brand-primary-hover: #166534;
+  /* Custom Palette */
+  --brand-primary: #1a427f;
+  --brand-primary-hover: #214f8a;
   --brand-primary-soft: #dcfce7;
   --brand-accent: #ca8a04;
   --brand-accent-soft: #fef9c3;
 
   /* Neutrals */
   --bg-page: #f8fafc;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f1f5f9;
+  --bg-surface: rgba(255, 255, 255, 0.92);
+  --bg-subtle: rgba(255, 255, 255, 0.5);
+  --bg-translucent: #f1f5f9;
   --border-color: #e2e8f0;
   --border-strong: #cbd5e1;
 
@@ -19,14 +20,14 @@
   --text-muted: #64748b;
 
   /* Semantic Status Colors */
-  --success: #15803d;
-  --success-bg: #dcfce7;
+  --success: #3d7ab3;
+  --success-bg: #dbeafe;
   --warning: #a16207;
   --warning-bg: #fef3c7;
   --danger: #b91c1c;
   --danger-bg: #fee2e2;
-  --info: #1d4ed8;
-  --info-bg: #dbeafe;
+  --info: #15803d;
+  --info-bg: #dcfce7;
 
   /* Spacing & Radii */
   --radius-sm: 6px;
