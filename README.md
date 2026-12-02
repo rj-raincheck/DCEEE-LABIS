@@ -84,7 +84,11 @@ dceee-lab-inventory-system/
 ---
 
 ## Setup & Installation
-As of December 1, 2026, the DCEEE LABIS project is deployed via Railway: <final link tba>
+As of December 2, 2026, the DCEEE LABIS project is deployed via Railway:
+https://dceee-labis.up.railway.app/
+https://dceee-labis.up.railway.app/
+https://dceee-labis.up.railway.app/
+
 If you want to test out the program locally via source code, follow these steps.
 
 ### 1. Backend Setup
