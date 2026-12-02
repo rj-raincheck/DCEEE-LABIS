@@ -28,7 +28,7 @@ export const InventoryCrudTab: React.FC<InventoryCrudTabProps> = ({
       <div className="card-header">
         <div className="card-title-row">
           <h3>Equipment Catalog Management</h3>
-          <button type="button" className="btn btn-primary" onClick={onAddClick}>
+          <button type="button" className="btn link-btn no-expand" onClick={onAddClick}>
             + Add New Equipment
           </button>
         </div>

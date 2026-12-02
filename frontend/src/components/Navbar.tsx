@@ -30,7 +30,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="brand">
           <img src={labisLogo} alt="DCEEE LABIS logo" className="brand-logo" />
           <div className="brand-text">
-            <h1>DCEEE LABIS v1.3</h1>
+            <h1>DCEEE LABIS v1.3.1</h1>
             <p>Laboratory Inventory System</p>
           </div>
         </div>

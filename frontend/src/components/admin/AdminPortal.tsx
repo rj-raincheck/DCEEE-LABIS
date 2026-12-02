@@ -150,7 +150,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({
         <div>
           <h2>DCEEE Faculty &amp; Laboratory Administration</h2>
           <p>
-            Process FIFO borrowing requests, inspect equipment returns, manage catalog, and
+            Process borrowing requests, inspect equipment returns, manage catalog, and
             review audit logs.
           </p>
         </div>

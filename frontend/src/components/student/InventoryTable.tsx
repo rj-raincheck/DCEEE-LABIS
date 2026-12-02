@@ -24,7 +24,7 @@ interface InventoryTableProps {
 const PROGRAM_TABS: Array<{ value: ProgramPrefix; label: string }> = [
   { value: "ALL", label: "All Programs" },
   { value: "EE", label: "BS EE" },
-  { value: "CPE", label: "BSCPE" },
+  { value: "CPE", label: "BS CPE" },
   { value: "ECE", label: "BS ECE" },
 ];
 
