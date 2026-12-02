@@ -1,3 +1,4 @@
+<img width="2560" height="640" alt="LABIS" src="https://github.com/user-attachments/assets/f074e931-fd78-4cd0-a57e-d77f880ae497" />
 # DCEEE LABIS<br>Laboratory Inventory System
 
 Full-stack web application (**React + TypeScript `.tsx`**, **Python Flask**) for **Cavite State University (CvSU) — College of Engineering and Information Technology (CEIT), Department of Computer, Electronics, and Electrical Engineering (DCEEE)**.
