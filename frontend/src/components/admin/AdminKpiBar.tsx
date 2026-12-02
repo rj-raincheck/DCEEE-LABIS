@@ -12,7 +12,7 @@ export const AdminKpiBar: React.FC<AdminKpiBarProps> = ({ stats }) => {
         <div className="kpi-card">
           <span className="kpi-label">Equipment Types</span>
           <strong>{stats?.total_equipment_types ?? 0}</strong>
-          <span className="kpi-sub">Hash Table Keys</span>
+          <span className="kpi-sub">Unique Equipment Items</span>
         </div>
         <div className="kpi-card kpi-card--green">
           <span className="kpi-label">Available Units</span>
@@ -27,7 +27,7 @@ export const AdminKpiBar: React.FC<AdminKpiBarProps> = ({ stats }) => {
         <div className="kpi-card kpi-card--blue">
           <span className="kpi-label">Active Checkouts</span>
           <strong>{stats?.active_checkouts_count ?? 0}</strong>
-          <span className="kpi-sub">Currently Checked Out</span>
+          <span className="kpi-sub">Currently Borrowed</span>
         </div>
         <div className="kpi-card kpi-card--red">
           <span className="kpi-label">Damaged Units</span>

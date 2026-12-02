@@ -8,9 +8,12 @@
 }
 
 .page-intro h2 {
-  font-size: 22px;
+  font-size: 30px;
   font-weight: 700;
   letter-spacing: -0.02em;
+  text-shadow: 
+    0 1px 2px rgba(0, 0, 0, 0.1),
+    0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
 .page-intro p {
@@ -25,15 +28,22 @@
 }
 
 .mini-stat {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-color);
+  background: linear-gradient(180deg, var(--bg-translucent) 10%, var(--bg-surface) 50%);
+  border: 2px solid var(--border-color);
   border-radius: var(--radius-md);
   padding: 10px 16px;
   min-width: 120px;
   display: flex;
   flex-direction: column;
   background-color: rgba(255, 255, 255, .65);
-  backdrop-filter: blur(5px)
+  backdrop-filter: blur(5px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05), 0 12px 24px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mini-stat:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.09), 0 20px 32px rgba(0, 0, 0, 0.12);
 }
 
 .mini-stat-label {
@@ -69,14 +79,15 @@
   background: var(--bg-surface);
   color: var(--text-secondary);
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
+  font-family: inherit;
 }
 
 .tab-pill.active {
-  background: var(--brand-primary);
+  background: linear-gradient(180deg, var(--brand-primary-hover) 10%, var(--brand-primary) 100%);
   border-color: var(--brand-primary);
-  color: #ffffff;
+  color: var(--bg-translucent);
 }
 
 .catalog-count {
@@ -162,12 +173,18 @@
 }
 
 .cart-empty {
-  border: 1px dashed var(--border-strong);
+  background: rgba(255, 255, 255, .1);
+  border: 2px dashed var(--border-color);
   border-radius: var(--radius-md);
   padding: 18px 14px;
   text-align: center;
   font-size: 12.5px;
   color: var(--text-muted);
+  backdrop-filter: blur(5px);
+}
+
+.cart-empty p {
+  color: var(--text-secondary);
 }
 
 .cart-item {

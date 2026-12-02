@@ -217,8 +217,8 @@ export const BorrowRequestForm: React.FC<BorrowRequestFormProps> = ({
             <div className="cart-list">
               {cart.length === 0 ? (
                 <div className="cart-empty">
-                  No equipment selected yet. Click <strong>+ Add</strong> on any available item from
-                  the catalog.
+                  <p>No equipment selected yet. Click <strong>+ Add</strong> on any available item from
+                  the catalog.</p>
                 </div>
               ) : (
                 cart.map((entry) => (
