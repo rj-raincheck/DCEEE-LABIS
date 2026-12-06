@@ -277,6 +277,30 @@
   margin-bottom: 8px;
 }
 
+.borrow-request-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.borrow-request-actions .btn {
+  width: 100%;
+  transition: none;
+}
+
+.borrow-request-actions .btn-outline-2:hover:not(:disabled),
+.borrow-request-actions .btn-outline-2:active:not(:disabled) {
+  background: #edf4ff;
+  border-color: #75a0cf;
+  transform: none;
+}
+
+.borrow-request-actions .btn:hover,
+.borrow-request-actions .btn:active {
+  transform: none;
+}
+
 @media (max-width: 1024px) {
   .student-grid {
     grid-template-columns: 1fr;

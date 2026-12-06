@@ -4,6 +4,9 @@ import type { CartItem, EquipmentItem, ToastType } from "../../types";
 
 interface BorrowRequestFormProps {
   cart: CartItem[];
+  pendingQueueCount: number;
+  onOpenQueue: () => void;
+  onOpenTracker: () => void;
   onQuickAddItem: (item: EquipmentItem, qty: number) => void;
   onUpdateQty: (itemCode: string, delta: number) => void;
   onRemoveItem: (itemCode: string) => void;
@@ -29,6 +32,9 @@ function getCurrentTimeString(): string {
 
 export const BorrowRequestForm: React.FC<BorrowRequestFormProps> = ({
   cart,
+  pendingQueueCount,
+  onOpenQueue,
+  onOpenTracker,
   onQuickAddItem,
   onUpdateQty,
   onRemoveItem,
@@ -287,6 +293,16 @@ export const BorrowRequestForm: React.FC<BorrowRequestFormProps> = ({
             {submitting ? "Submitting Request..." : "Confirm"}
           </button>
         </form>
+      </div>
+
+      <div className="borrow-request-actions">
+        <button type="button" className="btn btn-outline-2" onClick={onOpenQueue}>
+          <span>View Queue</span>
+          <span className="count-pill">{pendingQueueCount}</span>
+        </button>
+        <button type="button" className="btn btn-outline-2" onClick={onOpenTracker}>
+          Track My Request
+        </button>
       </div>
     </aside>
   );

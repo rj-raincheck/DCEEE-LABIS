@@ -3,11 +3,6 @@ import labisLogo from "../../images/labis-logo.svg";
 import type { ViewMode } from "../types";
 interface NavbarProps {
   view: ViewMode;
-  dbMode: "firebase_firestore" | "local_fallback" | "memory" | "connecting";
-  dbMessage: string;
-  pendingQueueCount: number;
-  onOpenQueue: () => void;
-  onOpenTracker: () => void;
   onAdminLoginClick: () => void;
   onBackToStudent: () => void;
   onAdminLogout: () => void;
@@ -15,11 +10,6 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({
   view,
-  dbMode,
-  dbMessage,
-  pendingQueueCount,
-  onOpenQueue,
-  onOpenTracker,
   onAdminLoginClick,
   onBackToStudent,
   onAdminLogout,
@@ -38,13 +28,6 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="nav-actions">
           {view === "student" ? (
             <div className="nav-group">
-              <button type="button" className="btn btn-outline-2" onClick={onOpenQueue}>
-                <span>View Live Queue</span>
-                <span className="count-pill">{pendingQueueCount}</span>
-              </button>
-              <button type="button" className="btn btn-outline-2" onClick={onOpenTracker}>
-                Track My Request
-              </button>
               <button type="button" className="btn btn-login" onClick={onAdminLoginClick}>
                 <svg
                   className="icon-sm"

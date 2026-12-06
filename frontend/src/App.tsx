@@ -11,10 +11,6 @@ import type { DashboardStats, ToastMessage, ToastType, ViewMode } from "./types"
 
 export const App: React.FC = () => {
   const [view, setView] = useState<ViewMode>("student");
-  const [dbMode, setDbMode] = useState<
-    "firebase_firestore" | "local_fallback" | "memory" | "connecting"
-  >("connecting");
-  const [dbMessage, setDbMessage] = useState("Connecting to backend...");
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [refreshTrigger, setRefreshTrigger] = useState(0);
 
@@ -38,12 +34,8 @@ export const App: React.FC = () => {
   const fetchSystemStatus = useCallback(async () => {
     try {
       const res = await api.getSystemStatus();
-      setDbMode(res.database_mode);
-      setDbMessage(res.database_message);
       setStats(res.stats);
     } catch (err) {
-      setDbMode("memory");
-      setDbMessage("Backend unreachable — verify Flask is running on port 5000.");
       pushToast(
         err instanceof Error ? err.message : "Could not connect to Python backend.",
         "error"
@@ -98,11 +90,6 @@ export const App: React.FC = () => {
     <div className={`app-shell app-shell--${view}`}>
       <Navbar
         view={view}
-        dbMode={dbMode}
-        dbMessage={dbMessage}
-        pendingQueueCount={stats?.pending_queue_count ?? 0}
-        onOpenQueue={() => setQueueModalOpen(true)}
-        onOpenTracker={() => setTrackerModalOpen(true)}
         onAdminLoginClick={handleAdminLoginClick}
         onBackToStudent={() => {
           setView("student");
@@ -118,6 +105,8 @@ export const App: React.FC = () => {
             stats={stats}
             refreshTrigger={refreshTrigger}
             onRefreshSystemStatus={fetchSystemStatus}
+            onOpenQueue={() => setQueueModalOpen(true)}
+            onOpenTracker={() => setTrackerModalOpen(true)}
             onToast={pushToast}
           />
         ) : (

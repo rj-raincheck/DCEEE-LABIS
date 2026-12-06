@@ -10,7 +10,6 @@ import { EquipmentStatusBadge } from "../StatusBadges";
 interface InventoryTableProps {
   items: EquipmentItem[];
   loading: boolean;
-  exactO1Match: boolean;
   searchQuery: string;
   programFilter: ProgramPrefix;
   statusFilter: EquipmentStatusFilter;
@@ -37,7 +36,6 @@ const compareItemCodes = (a: EquipmentItem, b: EquipmentItem) =>
 export const InventoryTable: React.FC<InventoryTableProps> = ({
   items,
   loading,
-  exactO1Match,
   searchQuery,
   programFilter,
   statusFilter,

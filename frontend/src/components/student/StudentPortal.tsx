@@ -15,6 +15,8 @@ interface StudentPortalProps {
   stats: DashboardStats | null;
   refreshTrigger: number;
   onRefreshSystemStatus: () => Promise<void>;
+  onOpenQueue: () => void;
+  onOpenTracker: () => void;
   onToast: (message: string, type?: ToastType) => void;
 }
 
@@ -22,10 +24,11 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
   stats,
   refreshTrigger,
   onRefreshSystemStatus,
+  onOpenQueue,
+  onOpenTracker,
   onToast,
 }) => {
   const [items, setItems] = useState<EquipmentItem[]>([]);
-  const [exactO1Match, setExactO1Match] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -50,7 +53,6 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
         status: statusFilter,
       });
       setItems(res.items);
-      setExactO1Match(res.exact_o1_match);
     } catch (err) {
       onToast(err instanceof Error ? err.message : "Failed to load inventory.", "error");
     } finally {
@@ -166,7 +168,6 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
         <InventoryTable
           items={items}
           loading={loading}
-          exactO1Match={exactO1Match}
           searchQuery={searchQuery}
           programFilter={programFilter}
           statusFilter={statusFilter}
@@ -179,6 +180,9 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
         <BorrowRequestForm
           cart={cart}
+          pendingQueueCount={stats?.pending_queue_count ?? 0}
+          onOpenQueue={onOpenQueue}
+          onOpenTracker={onOpenTracker}
           onQuickAddItem={handleQuickAddItem}
           onUpdateQty={handleUpdateQty}
           onRemoveItem={handleRemoveItem}
