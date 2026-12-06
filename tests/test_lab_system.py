@@ -121,7 +121,7 @@ class TestDCEELabSystem(unittest.TestCase):
     def test_student_id_tracking(self):
         # CPE-07 (Logic probe) has stock 5 in the updated seed catalog
         ok_req, msg, _ = self.mgr.submit_borrow_request(
-            "251019999", "Tracker Student", [{"item_id": "CPE-07", "quantity": 2}]
+            "251019999", "Tracker Student", [{"item_id": "EE-05", "quantity": 2}]
         )
         self.assertTrue(ok_req, msg)
         ok, _, data = self.mgr.search_by_student_id("251019999")
