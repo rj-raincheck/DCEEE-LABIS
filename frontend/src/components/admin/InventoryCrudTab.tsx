@@ -13,6 +13,12 @@ interface InventoryCrudTabProps {
   onDeleteClick: (itemCode: string) => void;
 }
 
+const compareItemCodes = (a: EquipmentItem, b: EquipmentItem) =>
+  a.item_code.localeCompare(b.item_code, undefined, {
+    numeric: true,
+    sensitivity: "base",
+  });
+
 export const InventoryCrudTab: React.FC<InventoryCrudTabProps> = ({
   items,
   searchQuery,
@@ -23,6 +29,8 @@ export const InventoryCrudTab: React.FC<InventoryCrudTabProps> = ({
   onEditClick,
   onDeleteClick,
 }) => {
+  const sortedItems = [...items].sort(compareItemCodes);
+
   return (
     <div className="card">
       <div className="card-header">
@@ -71,14 +79,14 @@ export const InventoryCrudTab: React.FC<InventoryCrudTabProps> = ({
             </tr>
           </thead>
           <tbody>
-            {items.length === 0 ? (
+            {sortedItems.length === 0 ? (
               <tr>
                 <td colSpan={8} className="empty-cell">
                   No inventory items match the filter.
                 </td>
               </tr>
             ) : (
-              items.map((item) => (
+              sortedItems.map((item) => (
                 <tr key={item.item_code}>
                   <td>
                     <span className="code-tag">{item.item_code}</span>

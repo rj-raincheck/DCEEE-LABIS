@@ -28,6 +28,12 @@ const PROGRAM_TABS: Array<{ value: ProgramPrefix; label: string }> = [
   { value: "ECE", label: "BS ECE" },
 ];
 
+const compareItemCodes = (a: EquipmentItem, b: EquipmentItem) =>
+  a.item_code.localeCompare(b.item_code, undefined, {
+    numeric: true,
+    sensitivity: "base",
+  });
+
 export const InventoryTable: React.FC<InventoryTableProps> = ({
   items,
   loading,
@@ -41,6 +47,8 @@ export const InventoryTable: React.FC<InventoryTableProps> = ({
   onStatusChange,
   onAddToCart,
 }) => {
+  const sortedItems = [...items].sort(compareItemCodes);
+
   return (
     <div className="card borrow-card">
       <div className="card-header">
@@ -94,7 +102,7 @@ export const InventoryTable: React.FC<InventoryTableProps> = ({
             </button>
           ))}
           <span className="catalog-count">
-            Showing {items.length} item{items.length === 1 ? "" : "s"}
+            Showing {sortedItems.length} item{sortedItems.length === 1 ? "" : "s"}
           </span>
         </div>
       </div>
@@ -124,14 +132,14 @@ export const InventoryTable: React.FC<InventoryTableProps> = ({
                   Loading laboratory equipment catalog...
                 </td>
               </tr>
-            ) : items.length === 0 ? (
+            ) : sortedItems.length === 0 ? (
               <tr>
                 <td colSpan={6} className="empty-cell">
                   No matching laboratory equipment found.
                 </td>
               </tr>
             ) : (
-              items.map((item) => {
+              sortedItems.map((item) => {
                 const canAdd = item.free_quantity > 0;
                 const inCart = cart.find((c) => c.item_id === item.item_code);
                 const btnLabel = inCart ? `+ Add (${inCart.quantity})` : "+ Add";

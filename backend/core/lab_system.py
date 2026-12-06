@@ -13,6 +13,14 @@ from typing import Dict, List, Optional, Tuple
 from backend.core.inventory_seed import INVENTORY_SOURCES
 
 
+def _item_code_sort_key(entry: dict) -> Tuple[str, int, str]:
+    code = str(entry.get("item_code", ""))
+    prefix, sep, number = code.partition("-")
+    if sep and number.isdigit():
+        return (prefix, int(number), code)
+    return (code, 0, code)
+
+
 class LaboratoryItem:
     """Represents a single laboratory equipment catalog record."""
 
@@ -217,6 +225,7 @@ class LaboratoryInventory:
 
             results.append(item.to_dict(code))
 
+        results.sort(key=_item_code_sort_key)
         return results, exact_hit
 
 

@@ -15,19 +15,27 @@ from backend.core.inventory_seed import PROGRAMS
 from backend.core.lab_system import LabSystemManager
 from backend.services.local_storage import LocalStorageService
 
-class IDCheck:
-    def __init__(self,min=9, max=11):
-        self.min=min
-        self.max=max
 
-    def is_valid(self,value):
+class IDCheck:
+    def __init__(self, min=9, max=11):
+        self.min = min
+        self.max = max
+
+    def is_valid(self, value):
         student_id = str(value or "").strip()
-        return(student_id.isascii() and student_id.isdigit() and self.min <= len(student_id) <self.max)
+        return (
+            student_id.isascii()
+            and student_id.isdigit()
+            and self.min <= len(student_id) < self.max
+        )
 
     def error_message(self):
-        return f"Invalid student number. Must be between 9 to 11 digits"
+        return "Invalid student number. Must be between 9 to 11 digits"
+
 
 student_id_validator = IDCheck()
+
+
 def create_app(persistence=None):
     dist_dir = Path(__file__).resolve().parent.parent / "frontend" / "dist"
     app = Flask(__name__, static_folder=str(dist_dir), static_url_path="")
@@ -49,6 +57,7 @@ def create_app(persistence=None):
             if not token or token not in admin_tokens:
                 return jsonify({"ok": False, "error": "Administrator authentication required."}), 401
             return fn(*args, **kwargs)
+
         return wrapper
 
     # ---------------- Frontend Production Static Routes ----------------
@@ -93,7 +102,11 @@ def create_app(persistence=None):
         query = request.args.get("q", "")
         program = request.args.get("program", "ALL").upper()
         status = request.args.get("status", "ALL")
-        items, exact_o1_hit = manager.catalog.list_items(query=query, program=program, status=status)
+        items, exact_o1_hit = manager.catalog.list_items(
+            query=query,
+            program=program,
+            status=status,
+        )
         return jsonify({
             "ok": True,
             "items": items,
@@ -185,8 +198,11 @@ def create_app(persistence=None):
         records = [req.to_dict(manager.catalog) for req in manager.to_return]
         if q:
             records = [
-                r for r in records
-                if q in r["borrower_id"].lower() or q in r["borrower_name"].lower() or q in r["request_id"].lower()
+                r
+                for r in records
+                if q in r["borrower_id"].lower()
+                or q in r["borrower_name"].lower()
+                or q in r["request_id"].lower()
             ]
         return jsonify({"ok": True, "checkouts": records, "count": len(records)})
 
@@ -257,7 +273,8 @@ def create_app(persistence=None):
             logs = [l for l in logs if l["action"] == action_filter]
         if q:
             logs = [
-                l for l in logs
+                l
+                for l in logs
                 if q in l["borrower_id"].lower()
                 or q in l["borrower_name"].lower()
                 or q in l["request_id"].lower()
