@@ -389,7 +389,7 @@ input:focus, .select-input:focus {
 .search-box {
   position: relative;
   flex: 1;
-  min-width: 220px;
+  min-width: 350px;
 }
 
 .search-box input {
