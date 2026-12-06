@@ -107,13 +107,54 @@ cp .env.example .env
 ```
 Default admin password: **`dceee2026`** (editable via `ADMIN_PASSWORD` in `.env`).
 
-### 2. Frontend Setup (React + TypeScript `.tsx`)
+### 2. Configure Environment Variables
+
+The Flask backend loads environment variables from a `.env` file located in the project root (`DCEEE-LABIS/.env`). If no `.env` file is present, the app falls back to default values (such as `ADMIN_PASSWORD=dceee2026`).
+
+#### Step 1: Create `.env`
+
+* **If `.env.example` exists in the project root**, copy it to `.env`:
+  * **Windows (PowerShell):**
+    ```powershell
+    Copy-Item .env.example .env
+    ```
+  * **macOS / Linux / Git Bash:**
+    ```bash
+    cp .env.example .env
+    ```
+
+* **If `.env.example` does not exist yet**, create a new file named `.env` in the root `DCEEE-LABIS/` folder (make sure it is named `.env`, not `.env.txt`):
+  * **Windows (PowerShell):**
+    ```powershell
+    @"
+    SECRET_KEY=dceee-cpen60-dev-secret
+    ADMIN_PASSWORD=your_new_password
+    "@ | Out-File -FilePath .env -Encoding utf8
+    ```
+  * **macOS / Linux / Git Bash:**
+    ```bash
+    cat << 'EOF' > .env
+    SECRET_KEY=dceee-cpen60-dev-secret
+    ADMIN_PASSWORD=your_new_password
+    EOF
+    ```
+
+#### Step 2: Set Your Admin Password and Secret Key
+
+Open `.env` in your text editor and update the values before starting the server:
+
+```env
+SECRET_KEY=dceee-cpen60-dev-secret
+ADMIN_PASSWORD=your_new_password
+```
+
+### 3. Frontend Setup (React + TypeScript `.tsx`)
 ```bash
 cd frontend
 npm install
 ```
 
-### 3. Run in Development Mode (2 Terminals)
+### 4. Run in Development Mode (2 Terminals)
 - **Terminal 1 (Backend API on port 5000):**
   ```bash
   python run.py
@@ -125,7 +166,7 @@ npm install
   ```
 Open **http://localhost:5173** (Vite automatically proxies all `/api/*` requests to Flask).
 
-### 4. Production Build (Single Server via Flask)
+### 5. Production Build (Single Server via Flask)
 ```bash
 cd frontend
 npm run build
@@ -134,7 +175,7 @@ python run.py
 ```
 Open **http://127.0.0.1:5000** — Flask serves the compiled React production bundle from `frontend/dist/`.
 
-### 5. Run Automated Backend Tests (TC-01 to TC-15)
+### 6. Run Automated Backend Tests (TC-01 to TC-15)
 ```bash
 python -m unittest discover -s tests -v
 ```
