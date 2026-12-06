@@ -30,7 +30,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="brand">
           <img src={labisLogo} alt="DCEEE LABIS logo" className="brand-logo" />
           <div className="brand-text">
-            <h1>DCEEE LABIS v1.3.1</h1>
+            <h1>DCEEE LABIS v1.4.1</h1>
             <p>Laboratory Inventory System</p>
           </div>
         </div>
@@ -38,11 +38,11 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="nav-actions">
           {view === "student" ? (
             <div className="nav-group">
-              <button type="button" className="btn btn-ghost" onClick={onOpenQueue}>
-                <span>Live Queue</span>
+              <button type="button" className="btn btn-outline-2" onClick={onOpenQueue}>
+                <span>View Live Queue</span>
                 <span className="count-pill">{pendingQueueCount}</span>
               </button>
-              <button type="button" className="btn btn-outline" onClick={onOpenTracker}>
+              <button type="button" className="btn btn-outline-2" onClick={onOpenTracker}>
                 Track My Request
               </button>
               <button type="button" className="btn btn-login" onClick={onAdminLoginClick}>
