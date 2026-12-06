@@ -10,7 +10,7 @@ Full-stack web application (**React + TypeScript `.tsx`**, **Python Flask**) for
 
 - **Frontend:** React 18, TypeScript (`.tsx`), Vite, modular CSS
 - **Backend:** Python 3, Flask REST API, custom CPEN60 ADTs (Hash Table, FIFO Queue `deque`, Arrays)
-- **Database:** Local JSON fallback
+- **Database:** SQLite (Python standard library)
 
 ---
 
@@ -36,7 +36,6 @@ dceee-lab-inventory-system/
 ├── run.py                                  # Flask backend launcher
 ├── requirements.txt                        # Python dependencies
 ├── .env.example                            # Admin password
-├── firestore.rules                         # Firestore security rules
 ├── backend/
 │   ├── app.py                              # Flask REST API + serves frontend/dist in production
 │   ├── config.py                           # Environment configuration
@@ -44,7 +43,9 @@ dceee-lab-inventory-system/
 │   │   ├── inventory_seed.py               # All 88 official DCEEE items (EE, CPE, ECE)
 │   │   └── lab_system.py                   # Hash Table, FIFO Queue (deque), Arrays
 │   └── services/
-│       └── local_storage.py                # Local fallback persistence
+│       └── local_storage.py                # SQLite persistence and JSON migration
+├── backend/data/ (the data folder inside backend/)
+│   └── local_db.sqlite3                    # Created automatically on first run
 ├── frontend/
 │   ├── index.html                          # Vite root HTML
 │   ├── package.json                        # React 18, TypeScript, Vite
@@ -138,5 +139,4 @@ Open **http://127.0.0.1:5000** — Flask serves the compiled React production bu
 python -m unittest discover -s tests -v
 ```
 
-Note: The program runs on a local JSON database. To reset it, turn off the Python backend, then delete the JSON file in backend/data.
-Once the backend is restarted, a new JSON file will be created.
+The program stores data in `backend/data/local_db.sqlite3`. On first startup, any existing `backend/data/local_db.json` data is imported automatically; the JSON file is kept as a backup. To reset the database, stop the Python backend and delete `local_db.sqlite3`. A fresh database is created when the backend starts again.
