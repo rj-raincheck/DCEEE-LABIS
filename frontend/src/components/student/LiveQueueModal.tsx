@@ -47,7 +47,7 @@ export const LiveQueueModal: React.FC<LiveQueueModalProps> = ({ open, onClose })
     >
       <div className="modal-card modal-card--lg">
         <div className="modal-header">
-          <h3 id="queue-viewer-title">Live Borrowing Queue</h3>
+          <h3 id="queue-viewer-title">Request Queue</h3>
           <button type="button" className="modal-close" aria-label="Close" onClick={onClose}>
             &times;
           </button>
@@ -79,13 +79,13 @@ export const LiveQueueModal: React.FC<LiveQueueModalProps> = ({ open, onClose })
                   </span>
                 </div>
                 <p className="muted-text" style={{ margin: "6px 0" }}>
-                  Request ID: <span className="mono">{req.request_id}</span> &middot; Intended:{" "}
+                  Request ID: <span className="mono">{req.request_id}</span> &middot; Date:{" "}
                   {req.intended_borrow_date} {req.intended_borrow_time}
                 </p>
                 <div className="queue-items-chips">
                   {req.requested_items.map((item) => (
                     <span key={item.item_id} className="item-chip">
-                      <span className="mono">{item.item_id}</span> {item.item_name} (x
+                      <span className="mono">{item.item_id} | </span> {item.item_name} (x
                       {item.quantity})
                     </span>
                   ))}

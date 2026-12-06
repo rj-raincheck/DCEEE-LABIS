@@ -54,7 +54,7 @@ export const PendingQueueTab: React.FC<PendingQueueTabProps> = ({ queue, onProce
                   <div className="text-right muted-text">
                     <div className="mono">{req.request_id}</div>
                     <div>
-                      Intended: {req.intended_borrow_date} {req.intended_borrow_time}
+                      Date: {req.intended_borrow_date} {req.intended_borrow_time}
                     </div>
                   </div>
                 </div>
@@ -76,7 +76,7 @@ export const PendingQueueTab: React.FC<PendingQueueTabProps> = ({ queue, onProce
                       disabled={processing}
                       onClick={() => handleDecision("approve")}
                     >
-                      Approve &amp; Dequeue to Active Checkouts
+                      Approve
                     </button>
                     <button
                       type="button"
@@ -84,7 +84,7 @@ export const PendingQueueTab: React.FC<PendingQueueTabProps> = ({ queue, onProce
                       disabled={processing}
                       onClick={() => handleDecision("deny")}
                     >
-                      Deny &amp; Release Reserved Stock
+                      Deny
                     </button>
                   </div>
                 ) : (

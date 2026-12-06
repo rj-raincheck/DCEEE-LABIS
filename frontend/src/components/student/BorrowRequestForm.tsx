@@ -13,7 +13,11 @@ interface BorrowRequestFormProps {
 }
 
 function getTodayDateString(): string {
-  return new Date().toISOString().split("T")[0];
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 }
 
 function getCurrentTimeString(): string {
@@ -44,6 +48,7 @@ export const BorrowRequestForm: React.FC<BorrowRequestFormProps> = ({
   const [submitting, setSubmitting] = useState(false);
 
   const totalUnits = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const todayString = getTodayDateString();
 
   const handleQuickAdd = async () => {
     const code = quickCode.trim().toUpperCase();
@@ -70,9 +75,18 @@ export const BorrowRequestForm: React.FC<BorrowRequestFormProps> = ({
 
     const trimmedId = borrowerId.trim();
     const trimmedName = borrowerName.trim();
+    const currentToday = getTodayDateString();
 
     if (!trimmedId || !trimmedName) {
       setFormError("Please provide both your Student Number and Full Name.");
+      return;
+    }
+    if (!borrowDate || borrowDate < currentToday) {
+      setFormError("Intended borrow date cannot be in the past.");
+      return;
+    }
+    if (borrowDate === currentToday && borrowTime < getCurrentTimeString()) {
+      setFormError("Intended borrow time cannot be in the past for today's date.");
       return;
     }
     if (cart.length === 0) {
@@ -109,9 +123,9 @@ export const BorrowRequestForm: React.FC<BorrowRequestFormProps> = ({
       <div className="card borrow-card">
         <div className="card-header borrow-card-header">
           <div>
-            <h3>Digital Borrowing Request</h3>
+            <h3>Request Form</h3>
             <p className="muted-text">
-              Fill out your credentials and select equipment to borrow.
+              Fill out your credentials and select an equipment to borrow!
             </p>
           </div>
           <span className="badge badge-green">
@@ -158,6 +172,7 @@ export const BorrowRequestForm: React.FC<BorrowRequestFormProps> = ({
                 type="date"
                 id="borrow-date"
                 value={borrowDate}
+                min={todayString}
                 onChange={(e) => setBorrowDate(e.target.value)}
                 required
               />
@@ -170,6 +185,7 @@ export const BorrowRequestForm: React.FC<BorrowRequestFormProps> = ({
                 type="time"
                 id="borrow-time"
                 value={borrowTime}
+                min={borrowDate === todayString ? getCurrentTimeString() : undefined}
                 onChange={(e) => setBorrowTime(e.target.value)}
                 required
               />
@@ -268,7 +284,7 @@ export const BorrowRequestForm: React.FC<BorrowRequestFormProps> = ({
             disabled={submitting}
             className="btn btn-primary btn-block btn-lg"
           >
-            {submitting ? "Submitting Request..." : "Confirm & Join Borrowing Queue"}
+            {submitting ? "Submitting Request..." : "Confirm"}
           </button>
         </form>
       </div>

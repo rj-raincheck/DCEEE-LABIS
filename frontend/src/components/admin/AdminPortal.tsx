@@ -159,15 +159,13 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({
         </button>
       </div>
 
-      <AdminKpiBar stats={stats} />
-
       <div className="admin-tabs" role="tablist">
         <button
           type="button"
           className={`admin-tab ${activeTab === "queue" ? "active" : ""}`}
           onClick={() => setActiveTab("queue")}
         >
-          Pending Request Queue{" "}
+          Pending Requests{" "}
           <span className="count-pill">{stats?.pending_queue_count ?? 0}</span>
         </button>
         <button
@@ -175,7 +173,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({
           className={`admin-tab ${activeTab === "checkouts" ? "active" : ""}`}
           onClick={() => setActiveTab("checkouts")}
         >
-          Active Checkouts &amp; Returns{" "}
+          Active Checkouts{" "}
           <span className="count-pill">{stats?.active_checkouts_count ?? 0}</span>
         </button>
         <button
@@ -236,6 +234,10 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({
           onExportCsv={handleExportLogsCsv}
         />
       )}
+
+      <div style={{ marginTop: "1.5rem" }}>
+        <AdminKpiBar stats={stats} />
+      </div>
 
       <ReturnInspectionModal
         checkout={returnTarget}

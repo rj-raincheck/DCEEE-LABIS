@@ -498,7 +498,7 @@ class LabSystemManager:
             self.to_return.append(front_req)
             if self.persistence:
                 self.persistence.save_active_checkout(front_req.to_dict(self.catalog))
-            log_entry = self._append_log("APPROVED", front_req, "Approved from front of FIFO queue.")
+            log_entry = self._append_log("APPROVED", front_req, "Approved from queue.")
             return (
                 True,
                 f"Request {front_req.request_id} for {front_req.borrower_id} approved and moved to Active Checkouts.",
@@ -592,7 +592,8 @@ class LabSystemManager:
             self.persistence.delete_active_checkout(target_req.request_id)
 
         notes = (
-            f"Returned with damaged units: {damage_clean}"
+            "Returned with damaged units:\n"
+            + ",\n".join(f"{code} (x{qty})" for code, qty in damage_clean.items())
             if damage_clean
             else "All items returned in good condition."
         )
