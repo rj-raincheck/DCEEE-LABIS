@@ -9,41 +9,26 @@ export const AdminKpiBar: React.FC<AdminKpiBarProps> = ({ stats }) => {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <aside
-      className={`kpi-drawer ${expanded ? "is-open" : ""}`}
-      style={{
-        position: "fixed",
-        bottom: "2.25rem",
-        left: "50%",
-        transform: "translateX(-50%)",
-        zIndex: 40,
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-      }}
-    >
+    <div className={`kpi-drawer ${expanded ? "is-open" : ""}`}>
       <button
         type="button"
+        className="kpi-drawer-button"
         aria-expanded={expanded}
         aria-label={expanded ? "Collapse stats panel" : "Expand stats panel"}
         onClick={() => setExpanded((prev) => !prev)}
-        style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "0.80rem 0.2rem",
-        minWidth: "10rem",
-        background: "#0f172a",
-        color: "#fff",
-        border: "none",
-        borderRadius: "0.90rem",
-        cursor: "pointer",
-        fontWeight: 600,
-        fontSize: "0.85rem",
-        boxShadow: "0 6px 16px rgba(0, 0, 0, 0.12)",
-      }}
       >
-        {expanded ? "↓ Hide Stats ↓" : "↑ Click to see stats ↑"}
+        <svg
+          className="icon-sm"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+        </svg>
+        <span>{expanded ? "Hide Stats" : "Show Stats"}</span>
       </button>
 
       <div
@@ -56,25 +41,8 @@ export const AdminKpiBar: React.FC<AdminKpiBarProps> = ({ stats }) => {
           pointerEvents: expanded ? "auto" : "none",
         }}
       >
-        <div style={{ overflow: "hidden" }}>
-          <div
-            className="kpi-grid kpi-grid--drawer"
-            style={{
-              display: "flex",
-              flexDirection: "row",
-              flexWrap: "wrap",
-              justifyContent: "center",
-              gap: "0.5rem",
-              marginTop: "0.4rem",
-              padding: "0.75rem",
-              background: "#fff",
-              border: "1px solid #e2e8f0",
-              borderRadius: "0.75rem",
-              boxShadow: "0 8px 24px rgba(0, 0, 0, 0.12)",
-              transform: expanded ? "translateY(0)" : "translateY(8px)",
-              transition: "transform 0.28s ease",
-            }}
-          >
+        <div className="kpi-drawer-clip">
+          <div className={`kpi-grid kpi-grid-drawer ${expanded ? "is-expanded" : ""}`}>
             <div className="kpi-card">
               <span className="kpi-label">Equipment Types</span>
               <strong>{stats?.total_equipment_types ?? 0}</strong>
@@ -98,6 +66,6 @@ export const AdminKpiBar: React.FC<AdminKpiBarProps> = ({ stats }) => {
           </div>
         </div>
       </div>
-    </aside>
+    </div>
   );
 };

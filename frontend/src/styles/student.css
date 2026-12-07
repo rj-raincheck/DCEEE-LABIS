@@ -284,21 +284,10 @@
   margin-top: 12px;
 }
 
-.borrow-request-actions .btn {
-  width: 100%;
-  transition: none;
-}
-
-.borrow-request-actions .btn-outline-2:hover:not(:disabled),
-.borrow-request-actions .btn-outline-2:active:not(:disabled) {
-  background: #edf4ff;
-  border-color: #75a0cf;
-  transform: none;
-}
-
-.borrow-request-actions .btn:hover,
-.borrow-request-actions .btn:active {
-  transform: none;
+.borrow-request-actions .icon-sm {
+  width: 20px;
+  height: 20px;
+  filter: drop-shadow(0 1px 1px rgba(15, 23, 42, 0.25));
 }
 
 @media (max-width: 1024px) {
