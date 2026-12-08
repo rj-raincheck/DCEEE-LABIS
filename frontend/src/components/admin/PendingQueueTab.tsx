@@ -6,6 +6,9 @@ interface PendingQueueTabProps {
   onProcessFront: (decision: "approve" | "deny") => Promise<void>;
 }
 
+const censorStudentId = (studentId: string) =>
+  `${"•".repeat(Math.max(0, studentId.length - 2))}${studentId.slice(-2)}`;
+
 export const PendingQueueTab: React.FC<PendingQueueTabProps> = ({ queue, onProcessFront }) => {
   const [processing, setProcessing] = useState(false);
 
@@ -47,7 +50,7 @@ export const PendingQueueTab: React.FC<PendingQueueTabProps> = ({ queue, onProce
                     <h4 style={{ marginTop: 8, fontSize: 15 }}>
                       {req.borrower_name}{" "}
                       <span className="code-tag" style={{ marginLeft: 6 }}>
-                        {req.borrower_id}
+                        {censorStudentId(req.borrower_id)}
                       </span>
                     </h4>
                   </div>
