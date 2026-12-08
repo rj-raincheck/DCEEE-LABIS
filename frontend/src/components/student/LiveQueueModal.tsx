@@ -7,6 +7,9 @@ interface LiveQueueModalProps {
   onClose: () => void;
 }
 
+const censorStudentId = (studentId: string) =>
+  `${"•".repeat(Math.max(0, studentId.length - 2))}${studentId.slice(-2)}`;
+
 export const LiveQueueModal: React.FC<LiveQueueModalProps> = ({ open, onClose }) => {
   const [queue, setQueue] = useState<BorrowRequestRecord[]>([]);
   const [loading, setLoading] = useState(false);
@@ -66,7 +69,7 @@ export const LiveQueueModal: React.FC<LiveQueueModalProps> = ({ open, onClose })
                 <div className="card-title-row">
                   <strong>
                     #{req.queue_position} &middot; {req.borrower_name} (
-                    <span className="mono">{req.borrower_id}</span>)
+                    <span className="mono">{censorStudentId(req.borrower_id)}</span>)
                   </strong>
                   <span
                     className={`badge ${
